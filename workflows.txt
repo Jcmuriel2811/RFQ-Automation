@@ -1,0 +1,105 @@
+Outlook Trigger
+Objetivo:  
+Procesar automáticamente correos recibidos en Outlook relacionados con solicitudes de cotización (RFQs).
+
+Funcionamiento:
+
+Se activa con un Outlook Trigger que revisa la bandeja de entrada cada minuto.
+
+Aplica un filtro para descartar correos enviados desde la propia cuenta de request@melimar.com.
+
+Divide los correos en lotes con Split In Batches para procesarlos uno por uno.
+
+Llama al workflow principal RFQ automation, que organiza la información de cada correo.
+
+Valor agregado:  
+Automatiza la recepción y clasificación de RFQs, permitiendo que múltiples solicitudes en un solo correo se procesen de manera ordenada y sin intervención manual.
+
+
+Workflow Principal – RFQ Automation
+Objetivo:  
+Centralizar la recepción, validación y registro de solicitudes de cotización (RFQs) desde múltiples fuentes en un sistema único.
+
+Funcionamiento:
+
+Orquesta la entrada de datos desde Outlook, Airtable y otros workflows auxiliares.
+
+Valida y filtra registros para evitar duplicados o correos internos.
+
+Procesa en lotes los correos con múltiples RFQs.
+
+Actualiza o inserta registros en la hoja CONTROL DE COTIZACIONES 2026 en Excel/SharePoint.
+
+Maneja errores enviando notificaciones automáticas con los datos de la solicitud.
+
+Valor agregado:  
+Actúa como hub de integración, conectando Outlook, Airtable y Excel en un solo flujo automatizado, garantizando trazabilidad y reduciendo trabajo manual.
+
+Exell Lines
+Objetivo:  
+Insertar nuevas cotizaciones en la tabla de Excel cuando son recibidas desde otro workflow.
+
+Funcionamiento:
+
+Se ejecuta mediante un Execute Workflow Trigger, recibiendo datos en formato JSON (ejemplo: CN, cliente, marca, descripción, cantidad, SAP, encargado, etc.).
+
+Inserta los datos como nuevas filas en la tabla TABLA dentro de la hoja CONTROL.
+
+Si ocurre un error al insertar, se envía un correo automático con los datos de la cotización para ingreso manual.
+
+Valor agregado:  
+Facilita la creación de registros nuevos en el sistema de control de cotizaciones, asegurando que ninguna solicitud se pierda aunque falle la integración.
+
+
+Save on Folder – Send Message
+Objetivo:  
+Gestionar adjuntos, almacenarlos en SharePoint y responder automáticamente al cliente confirmando la recepción de su solicitud.
+
+Funcionamiento:
+
+Se ejecuta desde otro workflow mediante Execute Workflow Trigger, recibiendo parámetros como folderId, id y melimarID.
+
+Obtiene todos los adjuntos del correo con Get many attachments.
+
+Filtra y valida los archivos (PDF, Word, DOCX) y descarta adjuntos irrelevantes.
+
+Descarga los adjuntos y los sube a la carpeta correspondiente en SharePoint.
+
+Envía una respuesta automática al cliente confirmando que su solicitud fue registrada bajo el código melimarID.
+
+El correo incluye un diseño HTML con logo, QR, datos de contacto y mensaje corporativo.
+
+Valor agregado:  
+Automatiza la gestión documental y la comunicación con clientes, garantizando que cada solicitud quede registrada en SharePoint y que el cliente reciba confirmación inmediata con información clara y profesional.
+
+AirTable to Control
+Objetivo:  
+Sincronizar registros modificados en Airtable con la hoja de control de cotizaciones en Excel/SharePoint.
+
+Funcionamiento:
+
+Se activa mediante un Airtable Trigger cada vez que un registro cambia.
+
+Aplica un filtro para verificar que la fecha de modificación sea distinta a la fecha de creación.
+
+Actualiza la hoja CONTROL DE COTIZACIONES 2026 buscando por el campo CN y reemplazando valores como cliente, marca, descripción, fechas y estado final.
+
+En caso de error, envía un correo automático con los datos de la solicitud para ingreso manual.
+
+Valor agregado:  
+Automatiza la integración entre Airtable y Excel, reduciendo la necesidad de actualizaciones manuales y asegurando trazabilidad mediante notificaciones de error.
+
+ERROR
+Objetivo:  
+Notificar automáticamente al equipo cuando ocurre un fallo en la ejecución de cualquier workflow.
+
+Funcionamiento:
+
+Se activa mediante un Error Trigger cada vez que un workflow falla.
+
+Captura detalles completos de la ejecución y del error.
+
+Envía un correo automático a support@melimar.com y jcmuriel28@gmail.com con toda la información en formato JSON.
+
+Valor agregado:  
+Permite una respuesta rápida ante fallos, ya que el equipo recibe un informe detallado para diagnosticar y corregir el problema sin necesidad de revisar manualmente los logs.

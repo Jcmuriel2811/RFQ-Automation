@@ -1,0 +1,4758 @@
+{
+  "name": "multiple RFQ in one",
+  "nodes": [
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "343cafb2-ab6d-4804-aa16-4ea124819788",
+              "leftValue": "={{ $json['@odata.mediaContentType'] }}",
+              "rightValue": "application/pdf",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "720f8389-615c-485f-913e-971c7435816f",
+              "leftValue": "={{ $json['@odata.mediaContentType'] }}",
+              "rightValue": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "2195a6f6-c75f-47e0-981d-2f4dc1f0b044",
+              "leftValue": "={{ $json['@odata.mediaContentType'] }}",
+              "rightValue": "application/msword",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "b44e7fc3-5617-4d03-b2e5-77f93cbb8c66",
+              "leftValue": "={{ $json['@odata.mediaContentType'] }}",
+              "rightValue": "application/vnd.ms-word.document.macroEnabled.12",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        31504,
+        10032
+      ],
+      "id": "b594b4c6-a265-4aef-89a4-c6683e0f5abf",
+      "name": "Filter",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json['@odata.mediaContentType'] }}",
+                    "rightValue": "application/pdf",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "8e901fbf-90e5-480d-accc-636484174d29"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "PDF output"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "2793f8e8-8a36-4353-87ba-c345489e0299",
+                    "leftValue": "={{ $json['@odata.mediaContentType'] }}",
+                    "rightValue": "=application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "WORD output"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "585c50bd-8278-4e4b-82c1-1fcee6795546",
+                    "leftValue": "={{ $json['@odata.mediaContentType'] }}",
+                    "rightValue": "application/msword",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "1d8b7db1-cf05-4bd2-a765-a56339f03451",
+                    "leftValue": "={{ $json['@odata.mediaContentType'] }}",
+                    "rightValue": "application/vnd.ms-word.document.macroEnabled.12",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        31696,
+        10000
+      ],
+      "id": "81448eec-b5ea-475d-8b26-4d8846417f53",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "resource": "messageAttachment",
+        "operation": "download",
+        "messageId": {
+          "__rl": true,
+          "value": "={{ $('trigger').item.json.id }}",
+          "mode": "id"
+        },
+        "attachmentId": {
+          "__rl": true,
+          "value": "={{ $('Get many attachments').item.json.id }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        31920,
+        10128
+      ],
+      "id": "9fcfb58e-8efc-42db-857a-e9ac05860e7d",
+      "name": "Download word attachment",
+      "webhookId": "9b02e40c-0c88-45d9-b35b-9f3371af5c54",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "messageAttachment",
+        "operation": "download",
+        "messageId": {
+          "__rl": true,
+          "value": "={{ $('trigger').item.json.id }}",
+          "mode": "id"
+        },
+        "attachmentId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        31920,
+        9952
+      ],
+      "id": "347efc88-cd23-46d2-82a8-97324d244df6",
+      "name": "Download PDF attachment",
+      "webhookId": "add50ad1-4cdd-4990-8f87-e284678e4c7e",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        32080,
+        9952
+      ],
+      "id": "10e3e3ab-f504-4f3b-bbd6-8ba79475b01e",
+      "name": "Extract from PDF"
+    },
+    {
+      "parameters": {
+        "resource": "messageAttachment",
+        "operation": "getAll",
+        "messageId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        31200,
+        10416
+      ],
+      "id": "9eb8e0ac-dbd8-49e2-a355-7c7227c7b295",
+      "name": "Get many attachments",
+      "webhookId": "44c68a03-e38c-4399-bdaf-12c3f5ee224c",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "reset": false
+        }
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        34896,
+        10544
+      ],
+      "id": "f6121a38-3bf2-43f5-9418-c4afbda8a1ba",
+      "name": "Loop Over Items3"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "343cafb2-ab6d-4804-aa16-4ea124819788",
+              "leftValue": "={{ $json[\"@odata.mediaContentType\"] }}",
+              "rightValue": "application/pdf",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "720f8389-615c-485f-913e-971c7435816f",
+              "leftValue": "={{ $json[\"@odata.mediaContentType\"] }}",
+              "rightValue": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "80435b98-57e7-4c1e-bfe1-e5cd34f7b344",
+              "leftValue": "={{ $json[\"@odata.mediaContentType\"] }}",
+              "rightValue": "application/msword",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "66b949e9-27b4-43a8-a9dc-bea485d4a0ff",
+              "leftValue": "={{ $json[\"@odata.mediaContentType\"] }}",
+              "rightValue": "application/vnd.ms-word.document.macroEnabled.12",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        31376,
+        10416
+      ],
+      "id": "ef971403-8511-4e5d-9b1d-6675a4f66f9f",
+      "name": "If",
+      "executeOnce": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "binaryPropertyName": "={{ $input.first().binary.data }}",
+        "options": {
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        39680,
+        10672
+      ],
+      "id": "d020054e-bd70-449e-b012-3ca12b689817",
+      "name": "Extract from control"
+    },
+    {
+      "parameters": {
+        "toRecipients": "info@melimar.com",
+        "subject": "workflow failed to get info",
+        "bodyContent": "=please see the message and fill the info manually. use the following link: {{ $('trigger').item.json.webLink }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        37168,
+        11136
+      ],
+      "id": "2eccf01f-cd00-4314-8e96-558687148aea",
+      "name": "Send a message. fill manually",
+      "webhookId": "5e4c8dee-8fed-4b59-abd3-9589f77e5ab2",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "toRecipients": "info@melimar.com",
+        "subject": "New client",
+        "bodyContent": "=the workflow has detected a new client, \nRFQ: {{ $json.webUrl }}\nfolder: {{ $json.webUrl }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        38176,
+        10912
+      ],
+      "id": "6ebbd6e1-65c8-4e31-8bd2-faa6c0ffb409",
+      "name": "informa a personal",
+      "webhookId": "4d2e50b3-635d-472f-8bf9-641904908040",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {
+          "fileName": "={{$('Edit Fields').item.json.Client}}.xlsx"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        37824,
+        10912
+      ],
+      "id": "07a89c80-c0f8-4510-b3dc-cc08df2849ff",
+      "name": "convert file "
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bc665f93-2cab-4814-bd9b-b3a9abacbcf6",
+              "name": "melimarID",
+              "value": "={{ $json.QUOTE }}",
+              "type": "string"
+            },
+            {
+              "id": "af42d198-6c20-496c-891d-b5ca9639f542",
+              "name": "client",
+              "value": "={{ $json.client }}",
+              "type": "string"
+            },
+            {
+              "id": "b8b407ae-387f-468f-9b75-c8a4223762a8",
+              "name": "contact",
+              "value": "={{ $json.contact }}",
+              "type": "string"
+            },
+            {
+              "id": "8e43c161-cf59-4ba7-b620-8ef3bef457e0",
+              "name": "description",
+              "value": "={{ $json.itemDescription.toString() }}",
+              "type": "string"
+            },
+            {
+              "id": "a29ae18e-c9e9-4019-95c5-d09d606c650a",
+              "name": "traduccion",
+              "value": "={{ $json.traduccion.toString() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        39040,
+        10752
+      ],
+      "id": "fe12e62a-56c2-460c-9dd6-08b6cc7f32cc",
+      "name": "melimarID",
+      "executeOnce": false,
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8fe20d64-0293-4a66-b88a-bbcc1949fd72",
+              "name": "RFQ",
+              "value": "={{ $json.RFQ }}",
+              "type": "string"
+            },
+            {
+              "id": "5c21def0-9902-4a83-930a-55cda32ca595",
+              "name": "deadline",
+              "value": "={{ $json.Deadline }}",
+              "type": "string"
+            },
+            {
+              "id": "63fff050-229c-434c-a0e9-0ff14e9992bf",
+              "name": "client",
+              "value": "={{ $json.Client }}",
+              "type": "string"
+            },
+            {
+              "id": "f159b908-9cd9-47c1-bb13-b69cf2d4eebd",
+              "name": "contact",
+              "value": "={{ $json.contact }}",
+              "type": "string"
+            },
+            {
+              "id": "319ae105-98b0-4399-aee8-ff4117893563",
+              "name": "productbrand",
+              "value": "={{ $json.ProductBrand }}",
+              "type": "string"
+            },
+            {
+              "id": "bd5bdd05-3bb8-40aa-ac77-2357ba5d01c9",
+              "name": "items",
+              "value": "={{ $json.RequiredProduct }}",
+              "type": "string"
+            },
+            {
+              "id": "45e4e073-6dab-48d9-975c-b46248867dcb",
+              "name": "itemQuantity",
+              "value": "={{ $json.ProductQuantity }}",
+              "type": "string"
+            },
+            {
+              "id": "7187477e-4564-4749-8d80-0994aabf0b07",
+              "name": "itemDescription",
+              "value": "={{ $json.productDescription }}",
+              "type": "string"
+            },
+            {
+              "id": "b017f1f5-de37-4b9e-bdfa-70aff8edb3a8",
+              "name": "partID",
+              "value": "={{ $json.BuyerPartID }}",
+              "type": "string"
+            },
+            {
+              "id": "5934024a-a063-45aa-a94c-5b3487f65606",
+              "name": "deliveryDate",
+              "value": "={{ $json.deliveryDate }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        35920,
+        10480
+      ],
+      "id": "b6a0719a-da20-4351-8843-3beafb603627",
+      "name": "set data",
+      "alwaysOutputData": false,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "append",
+        "workbook": {
+          "__rl": true,
+          "value": "={{ $json.ID }}",
+          "mode": "id"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "={{ $json.sheetID }}",
+          "mode": "id"
+        },
+        "dataMode": "autoMap",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        38688,
+        10432
+      ],
+      "id": "ed4f35fe-712c-40f4-b067-cb238962ba29",
+      "name": "Append data to sheet",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "jMioscOkl8OHmwqw",
+          "name": "Microsoft Excel account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "workbook": {
+          "__rl": true,
+          "value": "={{ $json.ID }}",
+          "mode": "id"
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        37824,
+        10464
+      ],
+      "id": "108b4870-0497-464c-a30e-48d3c08d0d09",
+      "name": "Get client sheet",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "jMioscOkl8OHmwqw",
+          "name": "Microsoft Excel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "readRows",
+        "workbook": {
+          "__rl": true,
+          "value": "={{ $('asigna ID').item.json.ID }}",
+          "mode": "id"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        38064,
+        10464
+      ],
+      "id": "1796b08a-77ad-4b1a-94f6-f379f025ac3d",
+      "name": "Get rows from client sheet",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "jMioscOkl8OHmwqw",
+          "name": "Microsoft Excel account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\n// obtener el último elemento de la columna QUOTE\nconst lastItem = items[items.length - 1];\nconst lastQuote = lastItem.json.QUOTE;\n\n// separar letras y números, tolerando espacios\nconst match = lastQuote.match(/^([A-Za-z]+)\\s*(\\d+)$/);\n\nif (!match) {\n  throw new Error(`Formato inesperado en QUOTE: ${lastQuote}`);\n}\n\nconst prefix = match[1];\nconst numberPart = match[2];\n\n// aumentar solo la parte numérica\nconst newNumber = String(parseInt(numberPart, 10) + 1).padStart(numberPart.length, \"0\");\n\n\n\n// nuevo código QUOTE (con espacio explícito)\nconst newQuote = prefix + \" \" + newNumber;\n\n// fecha de hoy en formato YYYY-MM-DD\nconst today = new Date().toISOString().split(\"T\")[0];\n\nreturn {\n  json: {\n    QUOTE: newQuote,\n    DATE: today,\n    \"SOLICITUD Nº\": $('set data').first().json.RFQ,\n    By: $('set data').first().json.productbrand,\n    CLIENT: $('asigna ID').first().json.cliente\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        38272,
+        10464
+      ],
+      "id": "f0987623-5e89-42a9-ae57-cbb217826630",
+      "name": "apply create last line",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b3aa8c77-b505-41e3-8204-f37724080bc7",
+              "name": "ID",
+              "value": "={{ $json.ID }}",
+              "type": "string"
+            },
+            {
+              "id": "17dbb9b9-b390-4073-b673-d3b97f49d5e3",
+              "name": "sheetID",
+              "value": "={{ $('Get client sheet').item.json.id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        38272,
+        10288
+      ],
+      "id": "5d95b374-426c-4d42-bacf-de53be2fbaab",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        38064,
+        10288
+      ],
+      "id": "9c0a2d12-6d6e-4f1f-a68d-81991ba63eb0",
+      "name": "Merge3"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        38528,
+        10432
+      ],
+      "id": "2da6056d-a505-40a2-9830-605c6d0b9cf9",
+      "name": "Merge4"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": "01V54TDSWAULHMLUEXURAK5BZCYOKS2J4W"
+      },
+      "type": "n8n-nodes-base.microsoftOneDrive",
+      "typeVersion": 1,
+      "position": [
+        39488,
+        10672
+      ],
+      "id": "14c012da-ec89-4345-b095-348201232ab4",
+      "name": "Download a file",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOneDriveOAuth2Api": {
+          "id": "OLlmzmY7Pcu4TKk2",
+          "name": "Microsoft Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2d1acee4-126c-4390-bcdf-71f7783886d5",
+              "leftValue": "={{ $json.partID }}",
+              "rightValue": "not found",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "67633b77-8d02-4d11-9e92-284f1df91e55",
+              "leftValue": "={{ $json.partID }}",
+              "rightValue": "EMAIL",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        39248,
+        10576
+      ],
+      "id": "27477595-451a-4d3c-8ba0-0c3f0937e5b0",
+      "name": "If3",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e124883d-3358-4737-9116-28d6e8b99808",
+              "name": "agente",
+              "value": "={{ $json.agente }}",
+              "type": "string"
+            },
+            {
+              "id": "06786b2d-7310-4a4d-9a87-145e729f2c10",
+              "name": "CN",
+              "value": "={{ $json.CN }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        40816,
+        10496
+      ],
+      "id": "82114240-b44c-4809-9236-a92199014da0",
+      "name": "set agente"
+    },
+    {
+      "parameters": {
+        "fileName": "={{$('Edit Fields').item.json.Client}}.xlsx",
+        "parentId": "01V54TDSTBEUAHSDMGO5D2E6SNRJVTEHVO",
+        "binaryData": true
+      },
+      "type": "n8n-nodes-base.microsoftOneDrive",
+      "typeVersion": 1,
+      "position": [
+        37984,
+        10912
+      ],
+      "id": "66aa2082-def5-4353-bd00-4561786de937",
+      "name": "Upload new client",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOneDriveOAuth2Api": {
+          "id": "OLlmzmY7Pcu4TKk2",
+          "name": "Microsoft Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "create",
+        "base": {
+          "__rl": true,
+          "value": "appXG6el3xD05zGUj",
+          "mode": "list",
+          "cachedResultName": "RFQ Management",
+          "cachedResultUrl": "https://airtable.com/appXG6el3xD05zGUj"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblzLhrn7YFdEeZGf",
+          "mode": "list",
+          "cachedResultName": "RFQ",
+          "cachedResultUrl": "https://airtable.com/appXG6el3xD05zGUj/tblzLhrn7YFdEeZGf"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Worked": false,
+            "# DE SOLICITUD": "={{ $json['# DE SOLICITUD'] }}",
+            "FECHA SOLICITUD": "={{ $json['FECHA SOLICITUD'] }}",
+            "FECHA VENCIMIENTO": "={{ $json['FECHA VENCIMIENTO'] }}",
+            "MELIMAR Q": "={{ $json.melimarID }}",
+            "CLIENTE": "={{ $json.CLIENTE }}",
+            "MARCA": "={{ $json.MARCA }}",
+            "DESCRIPCION": "={{ $json.DESCRIPCION }}",
+            "SAP": "={{ $json['SAP+C:H'] }}",
+            "ENCARGADO": "={{ $json.ENCARGADO }}",
+            "One Drive Link": "={{ $json.webUrl }}",
+            "FINAL STATUS": "VIGENTE",
+            "CN": "={{ $json.CN }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "MELIMAR Q",
+              "displayName": "MELIMAR Q",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CN",
+              "displayName": "CN",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "# DE SOLICITUD",
+              "displayName": "# DE SOLICITUD",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "FECHA SOLICITUD",
+              "displayName": "FECHA SOLICITUD",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "FECHA VENCIMIENTO",
+              "displayName": "FECHA VENCIMIENTO",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "CLIENTE",
+              "displayName": "CLIENTE",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "MARCA",
+              "displayName": "MARCA",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "DESCRIPCION",
+              "displayName": "DESCRIPCION",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "SAP",
+              "displayName": "SAP",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Worked",
+              "displayName": "Worked",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ENCARGADO",
+              "displayName": "ENCARGADO",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "ASSIGNED USER",
+              "displayName": "ASSIGNED USER",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "One Drive Link",
+              "displayName": "One Drive Link",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "FINAL STATUS",
+              "displayName": "FINAL STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "options",
+              "options": [
+                {
+                  "name": "OK",
+                  "value": "OK"
+                },
+                {
+                  "name": "NO QUOTE",
+                  "value": "NO QUOTE"
+                },
+                {
+                  "name": "CLOSED",
+                  "value": "CLOSED"
+                },
+                {
+                  "name": "OBSOLETO",
+                  "value": "OBSOLETO"
+                },
+                {
+                  "name": "END USER",
+                  "value": "END USER"
+                },
+                {
+                  "name": "PENDIENTE",
+                  "value": "PENDIENTE"
+                },
+                {
+                  "name": "VIGENTE",
+                  "value": "VIGENTE"
+                },
+                {
+                  "name": "MAS INFORMACION",
+                  "value": "MAS INFORMACION"
+                },
+                {
+                  "name": "CLOSED/T",
+                  "value": "CLOSED/T"
+                }
+              ],
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "Ganada",
+              "displayName": "Ganada",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "dateTime",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "PO NUMBER",
+              "displayName": "PO NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Comments",
+              "displayName": "Comments",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": true
+            },
+            {
+              "id": "Last modified",
+              "displayName": "Last modified",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "last by",
+              "displayName": "last by",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "created by",
+              "displayName": "created by",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            },
+            {
+              "id": "created time",
+              "displayName": "created time",
+              "required": false,
+              "defaultMatch": false,
+              "canBeUsedToMatch": true,
+              "display": true,
+              "type": "string",
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        41904,
+        10816
+      ],
+      "id": "9c972f44-d5ee-4767-bc78-1f3f87533ce7",
+      "name": "Create a record",
+      "retryOnFail": true,
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "xWa95TBYRZ4NnTpQ",
+          "name": "Airtable account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lista de agentes\nconst agentes = [\"Adamarys Carrillo\", \"Andrew Prada\", \"Yohen Trujillo\"];\n\n// Entrada: nombre del agente actual y último asignado\nconst entrada = $input.first().json.ENCARGADO;\nconst ultimo = $input.first().json.ultimoENCARGADO;\n\n// Lógica directa\nlet salida;\n\nif (entrada && agentes.includes(entrada)) {\n  // Si ENCARGADO ya tiene valor válido, se conserva\n  salida = entrada;\n} else {\n  // Si ENCARGADO está vacío, se asigna el siguiente después de ultimoENCARGADO\n  let indexUltimo = agentes.indexOf(ultimo);\n  if (indexUltimo === -1) {\n    // Si ultimoENCARGADO no existe en la lista, empezar desde el primero\n    salida = agentes[0];\n  } else {\n    // Avanzar al siguiente agente en la lista (cíclico)\n    salida = agentes[(indexUltimo + 1) % agentes.length];\n  }\n}\n\n// Devolver solo el agente correspondiente\nreturn {\n  agente: salida\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        40448,
+        10544
+      ],
+      "id": "a52ba6de-1814-436b-8015-0a5df6242849",
+      "name": "choose encargado",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://graph.microsoft.com/v1.0/drives/b!udvwzVvVOE25naA2CZSpBIZnSwRwFmREjBWFB0zBbsx9F4I8m1OZSY0f_mW6ZIPj/items/01FRDCGLTZF34MRVENJ5HZYWZKCVK3X3YP/children\n",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "microsoftGraphSecurityOAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"name\": \"{{ $json.client }} - {{ $json.melimarID }}\",\n  \"folder\": {},\n  \"@microsoft.graph.conflictBehavior\": \"rename\"\n}\n ",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        40640,
+        11200
+      ],
+      "id": "f3e41a06-1719-436e-8694-5a913a669eb5",
+      "name": "crear carpeta",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftGraphSecurityOAuth2Api": {
+          "id": "s2oFCLiqUuN9UAsE",
+          "name": "Microsoft Graph Security account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fileName": "={{ $binary.data.fileName }}",
+        "parentId": "01V54TDSWXGCBBGM76T5HJ5ORHWC5VBV5U",
+        "binaryData": true
+      },
+      "type": "n8n-nodes-base.microsoftOneDrive",
+      "typeVersion": 1,
+      "position": [
+        41904,
+        11184
+      ],
+      "id": "f0b0068d-dab5-4bf2-ace8-f2efbf478a5f",
+      "name": "Upload file to print",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOneDriveOAuth2Api": {
+          "id": "OLlmzmY7Pcu4TKk2",
+          "name": "Microsoft Drive account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        41072,
+        10608
+      ],
+      "id": "d3304b11-7446-4b3f-bb97-b0630a4140dd",
+      "name": "Merge11"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        38880,
+        10752
+      ],
+      "id": "5468ca92-7d53-4d3f-8f86-92a0698b9060",
+      "name": "Merge12"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8fe20d64-0293-4a66-b88a-bbcc1949fd72",
+              "name": "RFQ",
+              "value": "={{ $json.RFQ }}",
+              "type": "string"
+            },
+            {
+              "id": "5c21def0-9902-4a83-930a-55cda32ca595",
+              "name": "deadline",
+              "value": "={{ $json.deadline }}",
+              "type": "string"
+            },
+            {
+              "id": "63fff050-229c-434c-a0e9-0ff14e9992bf",
+              "name": "client",
+              "value": "={{ $json.client }}",
+              "type": "string"
+            },
+            {
+              "id": "b99c30ff-c0d5-40af-a95e-0dfd4d36e98b",
+              "name": "contact",
+              "value": "={{ $json.contact }}",
+              "type": "string"
+            },
+            {
+              "id": "319ae105-98b0-4399-aee8-ff4117893563",
+              "name": "productbrand",
+              "value": "={{ $json.productbrand }}",
+              "type": "string"
+            },
+            {
+              "id": "bd5bdd05-3bb8-40aa-ac77-2357ba5d01c9",
+              "name": "items",
+              "value": "={{ $json.items }}",
+              "type": "string"
+            },
+            {
+              "id": "45e4e073-6dab-48d9-975c-b46248867dcb",
+              "name": "itemQuantity",
+              "value": "={{ $json.itemQuantity }}",
+              "type": "string"
+            },
+            {
+              "id": "b017f1f5-de37-4b9e-bdfa-70aff8edb3a8",
+              "name": "partID",
+              "value": "={{ $json.partID }}",
+              "type": "string"
+            },
+            {
+              "id": "8736954f-5a9b-49b3-9260-3ef141e9b4d7",
+              "name": "agente",
+              "value": "={{ $json.agente }}",
+              "type": "string"
+            },
+            {
+              "id": "2a26758d-2bb4-4cbc-9bd2-113e9a19fe23",
+              "name": "CN",
+              "value": "={{ $json.CN }}",
+              "type": "string"
+            },
+            {
+              "id": "cd99e352-1ad9-4fdb-b0a0-16892ce30fbe",
+              "name": "melimarID",
+              "value": "={{ $json.melimarID }}",
+              "type": "string"
+            },
+            {
+              "id": "60209d25-3dab-4b85-8e12-629a49fdd129",
+              "name": "description",
+              "value": "={{ $json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "d4b38aa5-135c-47e0-b49f-7555fe661255",
+              "name": "line",
+              "value": "={{$itemIndex+1}}",
+              "type": "string"
+            },
+            {
+              "id": "1c6ed43d-638b-49df-ac28-b93b43a20eaa",
+              "name": "traduccion",
+              "value": "={{ $json.traduccion }}",
+              "type": "string"
+            },
+            {
+              "id": "cf2360db-61a1-43ef-9930-528cae03607a",
+              "name": "deliveryDate",
+              "value": "={{$json.deliveryDate}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        41296,
+        10720
+      ],
+      "id": "700d0c23-e017-474e-97a0-ec3b7a62bb34",
+      "name": "elegir data",
+      "alwaysOutputData": false,
+      "executeOnce": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b7499db6-6d2d-410d-ab55-859f7bf670b7",
+              "name": "webUrl",
+              "value": "={{ $json.webUrl }}",
+              "type": "string"
+            },
+            {
+              "id": "b2b6c468-fcdc-4847-81f2-b7079c045d16",
+              "name": "folderId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "37ff100b-2c41-4629-b711-e4ad79db3b83",
+              "name": "melimarID",
+              "value": "={{ $('melimarID').item.json.QUOTE }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        41296,
+        11104
+      ],
+      "id": "c0cf6f87-a23d-42bf-9f4e-d412d75fe888",
+      "name": "web url"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        41728,
+        10816
+      ],
+      "id": "956d4fc2-c903-48fe-82cb-89699bed771c",
+      "name": "Merge6"
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "binaryPropertyName": "={{ $input.first().binary.data }}",
+        "options": {
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        39696,
+        10448
+      ],
+      "id": "5fea7720-750a-4d80-baf8-b66a6239e849",
+      "name": "Extract from control1"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": "01V54TDSWAULHMLUEXURAK5BZCYOKS2J4W"
+      },
+      "type": "n8n-nodes-base.microsoftOneDrive",
+      "typeVersion": 1,
+      "position": [
+        39504,
+        10448
+      ],
+      "id": "6a6b71b3-c430-496a-91ca-22829952eb95",
+      "name": "Download a file1",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOneDriveOAuth2Api": {
+          "id": "OLlmzmY7Pcu4TKk2",
+          "name": "Microsoft Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b66c4737-9335-415d-b478-891731fa99b7",
+              "name": "CN",
+              "value": "={{ $input.last().json.CN }}",
+              "type": "string"
+            },
+            {
+              "id": "149ee663-9f91-4df7-8146-3b6817b5b0f6",
+              "name": "ultimoENCARGADO",
+              "value": "={{ $input.last().json.ENCARGADO }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        39984,
+        10240
+      ],
+      "id": "b01f97fb-1567-434f-81d3-c919ca2f4798",
+      "name": "set encargado - CN2",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        40640,
+        10496
+      ],
+      "id": "c8cd3db4-63ee-4883-8498-46dbc11739f0",
+      "name": "Merge5"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Este código va dentro de un Function Node en n8n\n// Asume que cada item tiene las propiedades: SAP+C:H, FECHA SOLICITUD y ENCARGADO\n\n// Número que quieres buscar\nconst numeroBuscado = $('melimarID').first().json.partID; // <-- cámbialo por el número que quieras buscar\n\nreturn (() => {\n  // Filtramos los items que coinciden con el número buscado\n  const coincidencias = items.filter(item => item.json[\"SAP+C:H\"] == numeroBuscado);\n\n  if (coincidencias.length === 0) {\n    return [{ json: { ENCARGADO: null, mensaje: \"No se encontraron coincidencias\" } }];\n  }\n\n  // Ordenamos por la fecha más reciente en FECHA SOLICITUD\n  coincidencias.sort((a, b) => {\n    const fechaA = new Date(a.json[\"FECHA SOLICITUD\"]);\n    const fechaB = new Date(b.json[\"FECHA SOLICITUD\"]);\n    return fechaB - fechaA; // más reciente primero\n  });\n\n  // Tomamos la coincidencia más nueva\n  const masReciente = coincidencias[0];\n\n  return [{\n    json: {\n      ENCARGADO: masReciente.json[\"ENCARGADO\"],\n      referencia: masReciente.json[\"SAP+C:H\"],\n      fecha: masReciente.json[\"FECHA SOLICITUD\"]\n    }\n  }];\n})();\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        39984,
+        10672
+      ],
+      "id": "c1430245-d236-4ca0-a84f-95659bdf9ec0",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "35be25eb-42ab-455b-8ba6-579ef19db35c",
+              "name": "ultimoENCARGADO",
+              "value": "={{ $input.last().json.ENCARGADO }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        39984,
+        10448
+      ],
+      "id": "e11ccc6f-c07d-46ff-b06c-8a878cda13f2",
+      "name": "set encargado",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        40256,
+        10544
+      ],
+      "id": "25698683-c315-4eaa-b70f-2ad5964be357",
+      "name": "Merge9"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        38640,
+        10784
+      ],
+      "id": "2d197a92-b363-49aa-9528-61be296e89bf",
+      "name": "Merge15"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ad0b3611-8417-476b-970e-9c1a09baadbd",
+              "name": "traduccion",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        36896,
+        10304
+      ],
+      "id": "c4cb0e62-e98a-4265-b15e-5bc982fe18cf",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        36976,
+        11136
+      ],
+      "id": "dd98c04a-d80e-4cb9-9c98-2d7c195ee4fc",
+      "name": "Merge16"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.items }} - {{ $json.itemDescription }}",
+        "options": {
+          "systemMessage": "translate this text into English if it is originally in Spanish, or into Spanish if it is originally in English.\ndo not add any comments, make up information or change the format. just do the translation and make it sense. keep the line breaks and spaces."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        36592,
+        10304
+      ],
+      "id": "ab3b0b45-40e1-4052-bb6e-789d8acc8ee4",
+      "name": "traductor"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-3.5-turbo",
+          "mode": "list",
+          "cachedResultName": "gpt-3.5-turbo"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        36592,
+        10464
+      ],
+      "id": "169ed720-6cc6-445b-a66b-f79112421062",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "RSIstIDqaoiRQSwB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        41696,
+        11072
+      ],
+      "id": "92919f1c-7084-40cc-b687-00bf599dc7d1",
+      "name": "Merge17"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.all();\n\n// Función para obtener la hora actual del servidor convertida a Santiago\nfunction getNowInSantiago() {\n  const nowUTC = new Date();\n\n  const formatter = new Intl.DateTimeFormat(\"en-US\", {\n    timeZone: \"America/Santiago\",\n    hour12: false,\n    year: \"numeric\",\n    month: \"2-digit\",\n    day: \"2-digit\",\n    hour: \"2-digit\",\n    minute: \"2-digit\",\n    second: \"2-digit\"\n  });\n\n  const parts = formatter.formatToParts(nowUTC);\n  const get = type => parts.find(p => p.type === type).value;\n\n  return new Date(\n    `${get(\"year\")}-${get(\"month\")}-${get(\"day\")}T${get(\"hour\")}:${get(\"minute\")}:${get(\"second\")}`\n  );\n}\n\n// Hora actual en Santiago (derivada de la hora del servidor UTC)\nconst nowSantiago = getNowInSantiago();\n\n// Transformación con filtro de últimas 2 horas\nconst rfqs = input\n  .filter(rfq => {\n    const data = rfq.json;\n    if (!data.fecha_creacion) return false;\n\n    // fecha_creacion ya viene en hora local de Santiago → la convertimos a Date directamente\n    const fechaCreacion = new Date(data.fecha_creacion.replace(\" \", \"T\"));\n\n    const diffMs = nowSantiago - fechaCreacion;\n    const diffHours = diffMs / (1000 * 60 * 60);\n    return diffHours <= 2; // solo RFQs creados en las últimas 2 horas\n  })\n  .map((rfq, index) => {\n    const data = rfq.json;\n    return {\n      RFQ: data.numero_rfq || `RFQ-2026-${String(index + 1).padStart(3, '0')}`,\n      Deadline: data.fecha_cierre ? data.fecha_cierre.split(\" \")[0] : \"not found\",\n      contact: data.nombre_empresa || \"not found\",\n      products: data.items.map(item => ({\n        ProductBrand: \"not found\",\n        RequiredProduct: item.item_descripcion.split(\"\\n\")[0] || \"not found\",\n        ProductQuantity: item.item_cantidad || 0,\n        productDescription: item.item_descripcion || \"not found\",\n        BuyerPartID: item.item_codigoreferencia.trim() || \"not found\",\n        deliveryDate: \"not found\"\n      })),\n      totalProducts: data.items.length\n    };\n  });\n\n// Totales\nconst totalRFQs = rfqs.length;\nconst totalProducts = rfqs.reduce((sum, rfq) => sum + rfq.totalProducts, 0);\n\n// Salida final bajo la clave \"output\"\nreturn {\n  json: {\n    output: {\n      RFQs: rfqs,\n      totalRFQs,\n      totalProducts,\n      serverTimeUTC: new Date().toISOString(),\n      localTimeSantiago: nowSantiago.toISOString()\n    }\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        31552,
+        11120
+      ],
+      "id": "3fa94ef3-4875-46e2-8899-e06b00fe6eb1",
+      "name": "limpieza de datos",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "gpt-4o"
+        },
+        "builtInTools": {},
+        "options": {
+          "maxTokens": 10000,
+          "timeout": 2000000
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        33072,
+        10640
+      ],
+      "id": "a2e83d5e-c1f7-49c0-a5b5-294556f789f6",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "RSIstIDqaoiRQSwB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"RFQ Extraction Schema\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"RFQs\": {\n      \"type\": \"array\",\n      \"items\": {\n        \"type\": \"object\",\n        \"properties\": {\n          \"RFQ\": { \"type\": \"string\" },\n          \"Deadline\": {\n            \"type\": \"string\",\n            \"pattern\": \"^(\\\\d{4}-\\\\d{2}-\\\\d{2}|not found)$\"\n          },\n          \"contact\": {\n            \"type\": \"string\",\n            \"description\": \"Puede ser un correo electrónico o un nombre\"\n          },\n          \"products\": {\n            \"type\": \"array\",\n            \"items\": {\n              \"type\": \"object\",\n              \"properties\": {\n                \"ProductBrand\": { \"type\": \"string\" },\n                \"RequiredProduct\": { \"type\": \"string\" },\n                \"ProductQuantity\": { \"type\": \"integer\", \"minimum\": 1 },\n                \"productDescription\": { \"type\": \"string\" },\n                \"BuyerPartID\": {\n                  \"type\": \"string\",\n                  \"description\": \"Flexible: material code → primer número, otros campos → copiar completo\"\n                },\n                \"deliveryDate\": {\n                  \"type\": \"string\",\n                  \"pattern\": \"^(\\\\d{4}-\\\\d{2}-\\\\d{2}|not found)$\"\n                }\n              },\n              \"required\": [\n                \"ProductBrand\",\n                \"RequiredProduct\",\n                \"ProductQuantity\",\n                \"productDescription\",\n                \"BuyerPartID\",\n                \"deliveryDate\"\n              ]\n            }\n          },\n          \"totalProducts\": {\n            \"type\": \"integer\",\n            \"minimum\": 1\n          }\n        },\n        \"required\": [\"RFQ\", \"Deadline\", \"contact\", \"products\", \"totalProducts\"]\n      }\n    },\n    \"totalRFQs\": { \"type\": \"integer\", \"minimum\": 1 },\n    \"totalProducts\": { \"type\": \"integer\", \"minimum\": 1 }\n  },\n  \"required\": [\"RFQs\", \"totalRFQs\", \"totalProducts\"]\n}\n",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        33216,
+        10640
+      ],
+      "id": "e4126f94-b903-43b9-af23-82d73c9319bf",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "07d34894-52f4-496e-9733-ce595256ac30",
+              "leftValue": "={{ $json.products }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        35184,
+        10560
+      ],
+      "id": "94b26d43-e22b-4459-941d-ee7816722767",
+      "name": "If5"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nfunction stripHtml(html) {\n  // 1. Eliminar etiquetas <script>, <style> y <img>\n  html = html.replace(/<script[^>]*>[\\s\\S]*?<\\/script>/gi, '');\n  html = html.replace(/<style[^>]*>[\\s\\S]*?<\\/style>/gi, '');\n  html = html.replace(/<img[^>]*>/gi, '');\n\n  // 2. Reemplazar saltos de línea de <br> y <p> por \\n\n  html = html.replace(/<br\\s*\\/?>/gi, '\\n');\n  html = html.replace(/<\\/p>/gi, '\\n');\n\n  // 3. Eliminar todas las demás etiquetas HTML\n  html = html.replace(/<\\/?[^>]+(>|$)/g, '');\n\n  // 4. Decodificar entidades HTML comunes\n  html = html.replace(/&nbsp;/gi, ' ');\n  html = html.replace(/&amp;/gi, '&');\n  html = html.replace(/&lt;/gi, '<');\n  html = html.replace(/&gt;/gi, '>');\n  html = html.replace(/&quot;/gi, '\"');\n  html = html.replace(/&#39;/gi, \"'\");\n\n  // 5. Eliminar firmas típicas (heurísticas)\n  // Busca frases comunes de firmas y corta desde ahí\n  const firmaRegex = /(Sent from my|Enviado desde|Firma electrónica|Best regards|Saludos,)/i;\n  const match = html.match(firmaRegex);\n  if (match) {\n    html = html.substring(0, match.index).trim();\n  }\n\n  // 6. Normalizar espacios y saltos de línea\n  html = html.replace(/\\s+\\n/g, '\\n');\n  html = html.replace(/\\n\\s+/g, '\\n');\n  html = html.replace(/\\n{2,}/g, '\\n\\n');\n  html = html.trim();\n\n  return html;\n}\n\nreturn items.map(item => {\n  const htmlContent = $('trigger').first().json.body.content || '';\n  const cleanText = stripHtml(htmlContent);\n\n  return {\n    json: {\n      ...item.json,\n      cleanText\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        31168,
+        10656
+      ],
+      "id": "13eae8e3-10ce-4d4b-9e62-0d87124d95ea",
+      "name": "Code in JavaScript3"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nconst general = items[0].json;\n\nlet rows = '';\nfor (const item of items) {\n  const d = item.json;\n  rows += `\n    <div class=\"item-block\">\n      <p><strong>Line:</strong> ${d.line || ''}</p>\n      <p><strong>Sap:</strong> ${d.partID || ''}</p>\n      <p><strong>Marca:</strong> ${d.productbrand || ''}</p>\n      <p><strong>Cantidades:</strong> ${d.itemQuantity || ''}</p>\n      <p><strong>Descripción:</strong> ${(d.items || '')} </p> ${(d.description || '').replace(/\\n/g, '<br>')}</p>\n      <p><strong>Traducción:</strong> ${(d.traduccion || '').replace(/\\n/g, '<br>')}</p>\n      <p><strong>Contacto:</strong> ${d.contact || ''}</p>\n      <p><strong>Fecha de entrega:</strong> ${d.deliveryDate || ''}</p>\n    </div>\n  `;\n}\n\nconst html = `\n<html>\n  <head>\n    <style>\n      body { font-family: Arial, sans-serif; margin: 20px; }\n      .header { display: grid; grid-template-columns: 1fr auto; align-items: start; gap: 20px; }\n      .general-info p { margin: 6px 0; }\n      .general-info .value { font-size: 25px; font-weight: bold; color: #2c3e50; }\n      .logo { max-height: 100px; }\n      .item-block { \n        border: 1px solid #000; \n        padding: 10px; \n        margin-bottom: 15px; \n        background-color: #f9f9f9; \n      }\n      .item-block p { \n        margin: 4px 0; \n        padding-bottom: 4px; \n        border-bottom: 1px solid #ccc; \n      }\n      .item-block p:last-child { border-bottom: none; }\n    </style>\n  </head>\n  <body>\n    <div class=\"header\">\n      <div class=\"general-info\">\n        <p><strong>MelimarID:</strong> <span class=\"value\">${$input.first().json.melimarID || ''}</span></p>\n        <p><strong>Número de Solicitud:</strong> <span class=\"value\">${$input.first().json.RFQ || ''}</span></p>\n        <p><strong>Fecha de Vencimiento:</strong> <span class=\"value\">${$input.first().json.deadline || ''}</span></p>\n        <p><strong>Cliente:</strong> <span class=\"value\">${$input.first().json.client || ''}</span></p>\n      </div>\n      <div>\n        <img class=\"logo\" src=\"https://www.melimar.com/Images/Logo%20Melimar%20Company%20INC_ISOLOGO.png\" alt=\"Logo Melimar\" style=\"width:250px; height:auto;\">\n      </div>\n    </div>\n    ${rows}\n  </body>\n</html>\n`;\n\nreturn [\n  {\n    binary: {\n      data: {\n        data: Buffer.from(html).toString('base64'),\n        fileName: `${general.client}-${general.melimarID}.html`,\n        mimeType: 'text/html'\n      }\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        41520,
+        10960
+      ],
+      "id": "7c40297a-6c1f-475d-b03c-884dfabf85d5",
+      "name": "create HTML"
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "site": {
+          "__rl": true,
+          "value": "netorgft8128412.sharepoint.com,cdf0dbb9-d55b-4d38-b99d-a0360994a904,044b6786-1670-4464-8c15-85074cc16ecc",
+          "mode": "list",
+          "cachedResultName": "MELIMAR"
+        },
+        "folder": {
+          "__rl": true,
+          "value": "={{$json.folderId}}",
+          "mode": "id"
+        },
+        "fileName": "={{ $binary.data.fileName }}",
+        "fileContents": "data",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.microsoftSharePoint",
+      "typeVersion": 1,
+      "position": [
+        41904,
+        11008
+      ],
+      "id": "60de6aab-15c2-444e-809a-91481e569207",
+      "name": "Upload HTML to folder",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftSharePointOAuth2Api": {
+          "id": "DPalMFSvrzAKGxcP",
+          "name": "Microsoft SharePoint account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "vibt9DrC4B1AinHr",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/vibt9DrC4B1AinHr",
+          "cachedResultName": "exell lines"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "# MARCAS": "={{ $json['# MARCAS'] }}",
+            "CN": "={{ $json.CN }}",
+            "# DE SOLICITUD": "={{ $json['# DE SOLICITUD'] }}",
+            "FECHA SOLICITUD": "={{ $json['FECHA SOLICITUD'] }}",
+            "FECHA VENCIMIENTO": "={{ $json['FECHA VENCIMIENTO'] }}",
+            "CLIENTE": "={{ $json.CLIENTE }}",
+            "CONTACTO": "={{ $json.CONTACTO }}",
+            "MARCA": "={{ $json.MARCA }}",
+            "DESCRIPCION": "={{ $json.DESCRIPCION }}",
+            "CANTIDAD": "={{ $json.CANTIDAD }}",
+            "SAP+C:H": "={{ $json['SAP+C:H'] }}",
+            "ENCARGADO": "={{ $json.ENCARGADO }}",
+            "MELIMAR Q": "={{ $json['MELIMAR Q'] }}",
+            "FECHA CIERRE": "={{ $json['FECHA CIERRE'] }}",
+            "INITIAL STATUS": "={{ $json['INITIAL STATUS'] }}",
+            "FINAL STATUS": "={{ $json['FINAL STATUS'] }}",
+            "FECHA RECIBIDO": "={{ $json['FECHA RECIBIDO'] }}",
+            "P.O": "={{ $json['P.O'] }}",
+            "DATE": "={{ $json.DATE }}",
+            "MES": "={{ $json.MES }}",
+            "ENTREGADAS": "={{ $json.ENTREGADAS }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "CN",
+              "displayName": "CN",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "# DE SOLICITUD",
+              "displayName": "# DE SOLICITUD",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "FECHA SOLICITUD",
+              "displayName": "FECHA SOLICITUD",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "FECHA VENCIMIENTO",
+              "displayName": "FECHA VENCIMIENTO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "CLIENTE",
+              "displayName": "CLIENTE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "CONTACTO",
+              "displayName": "CONTACTO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "MARCA",
+              "displayName": "MARCA",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "DESCRIPCION",
+              "displayName": "DESCRIPCION",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "CANTIDAD",
+              "displayName": "CANTIDAD",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "SAP+C:H",
+              "displayName": "SAP+C:H",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "ENCARGADO",
+              "displayName": "ENCARGADO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "MELIMAR Q",
+              "displayName": "MELIMAR Q",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "# MARCAS",
+              "displayName": "# MARCAS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number"
+            },
+            {
+              "id": "FECHA CIERRE",
+              "displayName": "FECHA CIERRE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "INITIAL STATUS",
+              "displayName": "INITIAL STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "FINAL STATUS",
+              "displayName": "FINAL STATUS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "FECHA RECIBIDO",
+              "displayName": "FECHA RECIBIDO",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "P.O",
+              "displayName": "P.O",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "DATE",
+              "displayName": "DATE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "MES",
+              "displayName": "MES",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            },
+            {
+              "id": "ENTREGADAS",
+              "displayName": "ENTREGADAS",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        41712,
+        10624
+      ],
+      "id": "908da158-8538-4031-8f58-7f2621f40164",
+      "name": "agregar columnas a excel"
+    },
+    {
+      "parameters": {
+        "resource": "convert",
+        "operation": "Convert Word To PDF Form",
+        "advancedOptions": {}
+      },
+      "type": "n8n-nodes-pdf4me.PDF4me",
+      "typeVersion": 1,
+      "position": [
+        32080,
+        10128
+      ],
+      "id": "0bc44485-cf78-49dc-8b09-4ae45ffe0bbd",
+      "name": "Convert Word to PDF Form",
+      "credentials": {
+        "pdf4meApi": {
+          "id": "doegwJC2C9nqVfdb",
+          "name": "PDF4ME account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Code in JavaScript3').item.json.body.content }}\n{{ $json.text2 }}\n{{ $json.text1 }}\n{{ $json.imageInfo }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=You are an information extraction agent. Your task is to process content and extract structured data according to the following rules:\n\n- Scan the entire text line by line until the end. For every occurrence of \"RFQ\" (request for quote) create a JSON object. Do not stop until no more RFQs are found.\n- Within each RFQ block, continue scanning line by line until the end of the block. For every product line found, create a new product object. Do not stop until no more products are found.\n- If a numeric value appears immediately before the 'introduction' section, treat that value as the RFQ number.\n- Do not use 'ID de solicitud de pedido' for anything\n- Do not skip any product.\n- Count all RFQs and all products. Return \"totalRFQs\" and \"totalProducts\".\n- Follow these field rules: [Deadline, contact, ProductBrand, RequiredProduct, ProductQuantity, productDescription, BuyerPartID, deliveryDate].\n- Do not invent information. If missing, set to \"not found\".\n- In the productDescription field, include the corresponding URL at the end of the description only if a valid URL is available.\n- Do not include clause.\n- Contact should be an email if available, otherwise a human name.\n- BuyerPartID: if material code, use first number; otherwise copy all.\n- Model can be use as BuyerPartID\n- Convert written numbers into digits.\n- Copy full product description and characteristics exactly as found, include ID, brand and manufacturer in the description.\n- Preserve line breaks in the description.\n- If product quantity not specified, set it to 1.\n- Output must be valid JSON only, no text outside JSON.\n- If the provided date does not include a year, automatically assign the current year ({{$now.extract(\"year\")}}) \n\nFinal Output Structure:\n- Output must be valid JSON only, no text outside JSON.\n- Create one JSON object per RFQ number found.\n- Each RFQ object must contain:\n  - RFQ#, Deadline, contact\n  - A `products` array with objects containing: ProductBrand, RequiredProduct, ProductQuantity, productDescription, BuyerPartID, deliveryDate\n  - A `totalProducts` field equal to the length of the `products` array\n- At the end of the JSON, include \"totalRFQs\" and \"totalProducts\" for the entire document.\n\nExample Output:\n{\n  \"RFQs\": [\n    {\n      \"RFQ\": \"RFQ-2026-001\",\n      \"Deadline\": \"2026-03-15\",\n      \"contact\": \"procurement@energysolutions.com\",\n      \"products\": [\n        {\n          \"ProductBrand\": \"Siemens\",\n          \"RequiredProduct\": \"Circuit Breaker\",\n          \"ProductQuantity\": 10,\n          \"productDescription\": \"Siemens 3VA molded case circuit breaker, 400A, 3-pole\",\n          \"BuyerPartID\": \"000000000074002968\",\n          \"deliveryDate\": \"2026-03-25\"\n        },\n        {\n          \"ProductBrand\": \"ABB\",\n          \"RequiredProduct\": \"Transformer\",\n          \"ProductQuantity\": 2,\n          \"productDescription\": \"ABB dry-type transformer, 1000 kVA, 13.2kV/480V\",\n          \"BuyerPartID\": \"000000000074003112\",\n          \"deliveryDate\": \"2026-03-25\"\n        }\n      ],\n      \"totalProducts\": 2\n    },\n    {\n      \"RFQ\": \"RFQ-2026-002\",\n      \"Deadline\": \"not found\",\n      \"contact\": \"John Smith\",\n      \"products\": [\n        {\n          \"ProductBrand\": \"Cisco\",\n          \"RequiredProduct\": \"Router\",\n          \"ProductQuantity\": 5,\n          \"productDescription\": \"Cisco ISR 4000 series router with integrated services\",\n          \"BuyerPartID\": \"000000000074004521\",\n          \"deliveryDate\": \"not found\"\n        }\n      ],\n      \"totalProducts\": 1\n    }\n  ],\n  \"totalRFQs\": 2,\n  \"totalProducts\": 3\n}\n",
+          "enableStreaming": "={{ true }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        33072,
+        10432
+      ],
+      "id": "94d4ca5e-ca48-4249-b20d-f2015d7b1b5c",
+      "name": "AI Agent - extract information",
+      "retryOnFail": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Entrada: items[0].json contiene tu JSON original\nconst input = items[0].json;\nconst output = [];\n\n// Fecha actual normalizada a medianoche\nconst fechaActual = new Date();\nfechaActual.setHours(0, 0, 0, 0);\n\nfor (const product of input.products) {\n  let fechaVencimiento = new Date(input.Deadline);\n  fechaVencimiento.setHours(0, 0, 0, 0);\n  let deadlineFinal = input.Deadline;\n\n  if (isNaN(fechaVencimiento.getTime()) || fechaVencimiento < fechaActual) {\n    deadlineFinal = \"not found\";\n  }\n\n  output.push({\n    json: {\n      RFQ: input[\"RFQ\"],\n      Deadline: deadlineFinal,\n      Client: input.Client,\n      contact: input.contact,\n      ProductBrand: product.ProductBrand,\n      RequiredProduct: product.RequiredProduct,\n      ProductQuantity: product.ProductQuantity,\n      productDescription: product.productDescription,\n      BuyerPartID: product.BuyerPartID,\n      deliveryDate: product.deliveryDate\n    }\n  });\n}\n\nreturn output;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        35504,
+        10544
+      ],
+      "id": "39bfdd1a-e0c9-4e5d-b127-c3fd132fbd33",
+      "name": "extraer items y quitar duplicados",
+      "executeOnce": true,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "function sanitizeStrings(obj) {\n  const cleaned = {};\n  for (const key in obj) {\n    if (typeof obj[key] === \"string\") {\n      cleaned[key] = obj[key]\n        .normalize(\"NFKC\")\n        .replace(/^[\"“”‘’]+|[\"“”‘’]+$/g, \"\")\n        .replace(/[\\\"“”‘’]/g, \"\")\n        .replace(/[\\r\\n\\t]+/g, \"-\")\n        .replace(/\\\\n/g, \"-\")\n        .replace(/[\\x00-\\x1F\\x7F\\u00A0]/g, \" \")\n        .trim();\n    } else {\n      cleaned[key] = obj[key];\n    }\n  }\n  return cleaned;\n}\n\n// Entrada original\nconst entrada = $input.first().json.output;\n\n// Si la entrada contiene una lista de RFQs dentro de una propiedad, por ejemplo `RFQs`,\n// separamos cada RFQ en un item independiente.\nconst rfqs = Array.isArray(entrada.RFQs) ? entrada.RFQs : [entrada.RFQs];\n\n// Creamos un array de items, cada uno con su RFQ procesado\nconst items = rfqs.map(rfq => sanitizeStrings(rfq));\n\nreturn items.map(item => ({ json: item }));\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        33760,
+        10576
+      ],
+      "id": "cee99a8f-78a4-41f8-982c-97d75c95c9c9",
+      "name": "limpieza de salida extraer RFQs",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        41120,
+        11104
+      ],
+      "id": "1129835c-7a3b-450d-9aa1-dc4aea4362b5",
+      "name": "Merge2"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 2
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        42224,
+        11376
+      ],
+      "id": "42811468-04ba-4b6b-9d3a-a70fe12b5023",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        35232,
+        10112
+      ],
+      "id": "5cc047fc-eb38-4e35-a07b-c6f0717b07dc",
+      "name": "Merge8"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "operation": "analyze",
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o",
+          "mode": "list",
+          "cachedResultName": "GPT-4O"
+        },
+        "text": "scan the entire image and extract all the information form the image. do not skip any detail",
+        "inputType": "base64",
+        "options": {
+          "detail": "high",
+          "maxTokens": 600
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        32048,
+        10320
+      ],
+      "id": "be6713eb-255e-46b3-8801-d6addfbe23c3",
+      "name": "Analyze image",
+      "credentials": {
+        "openAiApi": {
+          "id": "RSIstIDqaoiRQSwB",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c0e1d8e9-d961-4371-9b4c-7c17265c24b9",
+              "leftValue": "={{ $json['@odata.mediaContentType'] }}",
+              "rightValue": "image/png",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "f05c56c0-a910-4afe-b7ea-ef3889bd1aaa",
+              "leftValue": "={{ $json['@odata.mediaContentType'] }}",
+              "rightValue": "image/jpeg",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        31568,
+        10336
+      ],
+      "id": "482656b0-6ae5-4742-b70c-b2fb8c52e95e",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "resource": "messageAttachment",
+        "operation": "download",
+        "messageId": {
+          "__rl": true,
+          "value": "={{ $('trigger').item.json.id }}",
+          "mode": "id"
+        },
+        "attachmentId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        31888,
+        10320
+      ],
+      "id": "93b34d63-fb44-4672-9f7a-5c3538aea2a4",
+      "name": "Download an attachment",
+      "webhookId": "9fd99cc4-6009-4e14-9910-4e3b568e6945",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8fe20d64-0293-4a66-b88a-bbcc1949fd72",
+              "name": "RFQ",
+              "value": "={{ $json['# DE SOLICITUD'] }}",
+              "type": "string"
+            },
+            {
+              "id": "5c21def0-9902-4a83-930a-55cda32ca595",
+              "name": "deadline",
+              "value": "={{ $json['FECHA VENCIMIENTO'] }}",
+              "type": "string"
+            },
+            {
+              "id": "63fff050-229c-434c-a0e9-0ff14e9992bf",
+              "name": "client",
+              "value": "={{ $json.CLIENTE }}",
+              "type": "string"
+            },
+            {
+              "id": "b99c30ff-c0d5-40af-a95e-0dfd4d36e98b",
+              "name": "contact",
+              "value": "={{ $json.CONTACTO }}",
+              "type": "string"
+            },
+            {
+              "id": "319ae105-98b0-4399-aee8-ff4117893563",
+              "name": "productbrand",
+              "value": "={{ $json.MARCA }}",
+              "type": "string"
+            },
+            {
+              "id": "bd5bdd05-3bb8-40aa-ac77-2357ba5d01c9",
+              "name": "items",
+              "value": "={{ $json.DESCRIPCION }}",
+              "type": "string"
+            },
+            {
+              "id": "45e4e073-6dab-48d9-975c-b46248867dcb",
+              "name": "itemQuantity",
+              "value": "={{ $json.CANTIDAD }}",
+              "type": "string"
+            },
+            {
+              "id": "b017f1f5-de37-4b9e-bdfa-70aff8edb3a8",
+              "name": "partID",
+              "value": "={{ $json['SAP+C:H'] }}",
+              "type": "string"
+            },
+            {
+              "id": "8736954f-5a9b-49b3-9260-3ef141e9b4d7",
+              "name": "agente",
+              "value": "={{ $json.ENCARGADO }}",
+              "type": "string"
+            },
+            {
+              "id": "2a26758d-2bb4-4cbc-9bd2-113e9a19fe23",
+              "name": "CN",
+              "value": "={{ $json.CN }}",
+              "type": "string"
+            },
+            {
+              "id": "cd99e352-1ad9-4fdb-b0a0-16892ce30fbe",
+              "name": "melimarID",
+              "value": "={{ $json['MELIMAR Q'] }}",
+              "type": "string"
+            },
+            {
+              "id": "60209d25-3dab-4b85-8e12-629a49fdd129",
+              "name": "description",
+              "value": "={{ $('elegir data').item.json.description }}",
+              "type": "string"
+            },
+            {
+              "id": "d4b38aa5-135c-47e0-b49f-7555fe661255",
+              "name": "line",
+              "value": "={{$itemIndex+1}}",
+              "type": "string"
+            },
+            {
+              "id": "1c6ed43d-638b-49df-ac28-b93b43a20eaa",
+              "name": "traduccion",
+              "value": "={{ $('elegir data').item.json.traduccion }}",
+              "type": "string"
+            },
+            {
+              "id": "cf2360db-61a1-43ef-9930-528cae03607a",
+              "name": "deliveryDate",
+              "value": "={{ $('elegir data').item.json.deliveryDate }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        41360,
+        10960
+      ],
+      "id": "5dad36b0-08c9-47b7-9ffe-7af2eac0ef5b",
+      "name": "elegir data1",
+      "alwaysOutputData": false,
+      "executeOnce": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Lista de feriados en formato YYYY-MM-DD\n// lista para incluir fechas festivas.\nconst feriados = [\n  \"2027-01-01\", // Año Nuevo\n  \"2026-05-25\", //MAYO 25 MEMORIAL DAY\n  \"2026-07-03\", //JULIO 3 INDEPENDENCIA\n  \"2026-08-07\", //SEPTIEMBRE 7 LABOR DAY\n  \"2026-11-26\", //NOVIEMBRE 26 ACCION DE GRACIAS\n  \"2026-12-25\", // Navidad\n];\n\n// Función para sumar días hábiles (sin sábados, domingos ni feriados)\nfunction sumarDiasHabiles(fecha, dias) {\n  let contador = 0;\n  while (contador < dias) {\n    fecha.setDate(fecha.getDate() + 1);\n    const diaSemana = fecha.getDay(); // 0=Domingo, 6=Sábado\n    const fechaStr = fecha.toISOString().split('T')[0];\n    if (diaSemana !== 0 && diaSemana !== 6 && !feriados.includes(fechaStr)) {\n      contador++;\n    }\n  }\n  return fecha;\n}\n\n// Función principal para obtener el deadline\nfunction getDeadline(input) {\n  let fecha;\n  const hoy = new Date();\n  hoy.setHours(0,0,0,0); // Normalizar a medianoche para comparación\n\n  if (!input) {\n    // No hay deadline → calcular +2 días hábiles\n    fecha = sumarDiasHabiles(new Date(), 2);\n  } else {\n    fecha = new Date(input);\n    fecha.setHours(0,0,0,0); // Normalizar\n    if (isNaN(fecha.getTime()) || fecha < hoy) {\n      // Fecha inválida o anterior a hoy → recalcular\n      fecha = sumarDiasHabiles(new Date(), 2);\n    }\n  }\n  return fecha.toISOString().split('T')[0];\n}\n\n\nfunction generarCN(baseCN, incremento) {\n  const hoy = new Date();\n  const mes = String(hoy.getMonth() + 1).padStart(2, '0');\n  const dia = String(hoy.getDate()).padStart(2, '0');\n\n  let consecutivo = 1;\n\n  if (baseCN && /^M0\\d{4}-\\d+$/.test(baseCN)) {\n    const [fechaParte, numeroParteStr] = baseCN.split('-');\n    const numeroParte = parseInt(numeroParteStr, 10);\n\n    const mesAnterior = fechaParte.slice(2, 4);\n    const diaAnterior = fechaParte.slice(4, 6);\n\n    if (mesAnterior === mes && diaAnterior === dia) {\n      consecutivo = Number.isNaN(numeroParte) ? 1 : numeroParte + incremento;\n    } else {\n      consecutivo = incremento;\n    }\n  } else {\n    consecutivo = incremento;\n  }\n\n  return `M0${mes}${dia}-${String(consecutivo).padStart(3, '0')}`;\n}\n\nconst items = $input.all(); // todos los items que llegan al nodo\nconst today = new Date().toISOString().split(\"T\")[0];\nconst mes = String(new Date().getMonth() + 1).padStart(2, '0');\n\n// salida final\nconst salida = [];\n\nitems.forEach((item, index) => {\n  // ejecuta funciones de deadline. \nlet deadline = getDeadline(item.json.deadline);\n\n\n// número de item actual dentro del RFQ \nconst numItems = index + 1;\n\n  // CN consecutivo\n  const nuevoCN = generarCN(items[0].json.CN, index + 1);\n\n  salida.push({\n    json: {\n      CN: nuevoCN,\n      \"# DE SOLICITUD\": item.json.RFQ ?? \"\",\n      \"FECHA SOLICITUD\": today,\n      \"FECHA VENCIMIENTO\": deadline,\n      CLIENTE: item.json.client ?? \"\",\n      CONTACTO: item.json.contact ?? \"\",\n      MARCA: item.json.productbrand ?? \"\",\n      DESCRIPCION: item.json.items ?? \"\",\n      CANTIDAD: item.json.itemQuantity ?? \"\",\n      \"SAP+C:H\": item.json.partID ?? \"\",\n      ENCARGADO: item.json.agente ?? \"\",\n      \"MELIMAR Q\": item.json.melimarID ?? \"\",\n      \"# MARCAS\": numItems,\n      \"FECHA CIERRE\": \"\",\n      \"INITIAL STATUS\": \"VIGENTE\",\n      \"FINAL STATUS\": \"\",\n      \"FECHA RECIBIDO\": \"\",\n      \"P.O\": \"\",\n      DATE: today,\n      MES: mes,\n      ENTREGADAS: \"\"\n    }\n  });\n});\n\nreturn salida;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        41472,
+        10720
+      ],
+      "id": "a0d1d238-93f4-49a0-a041-8bbacee36f65",
+      "name": "FESTIVOS - change the control file"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1c4e9418-3fe0-48e8-8f89-0326859183eb",
+              "leftValue": "={{ $('set arrays').item.json.listaClientes }}",
+              "rightValue": "={{ $json.cliente }}.xlsx",
+              "operator": {
+                "type": "array",
+                "operation": "contains",
+                "rightType": "any"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        37360,
+        10752
+      ],
+      "id": "8f52de75-46f3-4596-b4e1-9c5b8c1ff177",
+      "name": "cliente  existente"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Function Node en n8n\n// Este nodo recibe datos de entrada con campos: client, RFQ, Brand\n// Genera una tabla con columnas: QUOTE, DATE, SOLICITUD Nº, By\n\nfunction getInitial(name) {\n  // Validación estricta\n  if (!name || typeof name !== 'string') {\n    console.warn(\"Valor inválido recibido en getInitial:\", name);\n    return 'X';\n  }\n\n  // Normalizar y dividir por espacios\n  const parts = name.trim().split(/\\s+/);\n  if (parts.length === 0 || parts[0].length === 0) {\n    console.warn(\"Nombre vacío tras trim/split:\", name);\n    return 'X';\n  }\n\n  // Tomar la primera letra y normalizar acentos\n  const initial = parts[0].charAt(0)\n    .normalize(\"NFD\")\n    .replace(/[\\u0300-\\u036f]/g, \"\");\n\n  return initial.toUpperCase();\n}\n\nconst today = new Date();\nconst formattedDate = today.toISOString().split('T')[0]; // YYYY-MM-DD\n\n// Procesar cada item de entrada\nreturn items.map((item, index) => {\n  const cliente = $input.first().json.client;\n  const RFQ = $('set data').first().json.RFQ;\n  const brand = $('set data').first().json.productbrand;\n\n  // Construir QUOTE: QM + inicial cliente + espacio + 001\n  const quote = `QM${getInitial(cliente)} ${String(index + 1).padStart(3, '0')}`;\n\n  return {\n    json: {\n      QUOTE: quote,\n      DATE: formattedDate,\n      \"SOLICITUD Nº\": RFQ,\n      By: brand,\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        37552,
+        10832
+      ],
+      "id": "317114d8-003d-49be-b82a-e02311536cd9",
+      "name": "crea primera linea en archivo"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Tomamos la lista de archivos desde items[0].json.value\nconst files = items[0].json.value;\n\n// Creamos dos arrays: uno de nombres y otro de ids\nconst names = files.map(file => file.name);\nconst ids = files.map(file => file.id);\n\n// Devolvemos ambos arrays juntos en un solo objeto\nreturn [\n  {\n    json: {\n      names: names,\n      ids: ids\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32224,
+        10944
+      ],
+      "id": "c44232ba-09ab-45ac-9c4a-da07b16f35ec",
+      "name": "limpiar datos de clientes"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Arrays \nconst names = $('set arrays').first().json.listaClientes;\nconst ids = $('set arrays').first().json.IDs;\n\n// quitar \".xlsx\" de todos los nombres\nconst cleanNames = names.map(name => \n  name\n    .replace(/\\.xlsx$/i, \"\") // quita extensión\n    .trim()                  // quita espacios\n    .toLowerCase()           // pasa a minúsculas\n    .normalize(\"NFD\")        // separa acentos\n    .replace(/[\\u0300-\\u036f]/g, \"\") // elimina acentos\n);\n\n// Entrada: nombre del cliente (puede venir de otro nodo)\nlet clienteBuscado = $input.first().json.client;\n\n// limpiar también la entrada del cliente buscado\nclienteBuscado = clienteBuscado\n  .replace(/\\.xlsx$/i, \"\")\n  .trim()\n  .toLowerCase()\n  .normalize(\"NFD\")\n  .replace(/[\\u0300-\\u036f]/g, \"\");\n\n// Buscar el índice del cliente en la lista de nombres\nconst index = cleanNames.indexOf(clienteBuscado);\n\n// Validar si existe\nif (index === -1) {\n  return [\n    {\n      json: {\n        error: \"Cliente no encontrado\",\n        cliente: clienteBuscado\n      }\n    }\n  ];\n}\n\n// Asignar el ID correspondiente al mismo índice\nconst idCorrespondiente = ids[index];\n\n// Devolver resultado\nreturn [\n  {\n    json: {\n      cliente: clienteBuscado,\n      id: idCorrespondiente,\n      index: index\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        37168,
+        10752
+      ],
+      "id": "2865e2c0-f663-4296-aa45-1fd706fcf133",
+      "name": "obtiene folder ID del cliente"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "73f528fa-eb49-4264-9219-07b3275c525f",
+              "name": "ID",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "c2395209-5f21-44ce-8b4a-1b8875546567",
+              "name": "cliente",
+              "value": "={{ $json.cliente }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        37600,
+        10464
+      ],
+      "id": "9ae77342-521c-45cd-9ce4-95471747bc80",
+      "name": "asigna ID"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6810ab26-ad5d-4e1f-be6c-96310208f794",
+              "name": "listaClientes",
+              "value": "={{ $json.names }}",
+              "type": "array"
+            },
+            {
+              "id": "d415517d-ea7c-4fbc-88a6-e07b31af3065",
+              "name": "IDs",
+              "value": "={{ $json.ids }}",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        32416,
+        10944
+      ],
+      "id": "acfa0a24-5dc5-4be4-848c-ebae56226804",
+      "name": "set arrays",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "url": "https://graph.microsoft.com/v1.0/me/drive/items/01V54TDSTBEUAHSDMGO5D2E6SNRJVTEHVO/children",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "microsoftGraphSecurityOAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        32032,
+        10944
+      ],
+      "id": "9e17bc6d-4051-4821-8464-0b6696b9a891",
+      "name": "obtener clientes",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftGraphSecurityOAuth2Api": {
+          "id": "s2oFCLiqUuN9UAsE",
+          "name": "Microsoft Graph Security account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        32832,
+        10848
+      ],
+      "id": "497a9685-f787-4762-8e58-aea7c11c3c96",
+      "name": "Merge7"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "f8f3e949-46fd-4550-9dec-843571eda1a5",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "cpp",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "UNIPAPEL"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": false,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "b24f9562-17a4-4f54-aee6-6aced9d91e89",
+                    "leftValue": "={{ $json.output }}",
+                    "rightValue": "={{ \"Softys\" || \"Accenture\" }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "CMPC"
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra",
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        37008,
+        10512
+      ],
+      "id": "1844da19-6ec1-45f5-bf17-d1a56137c955",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00eef7dc-2917-4ec1-be98-e47f07bcdb86",
+              "name": "cliente",
+              "value": "UNIPAPEL",
+              "type": "string"
+            },
+            {
+              "id": "2027dba3-2a00-4697-a831-5de1db1208cf",
+              "name": "id",
+              "value": "01V54TDSTSPIQ4UCKPRNEZJOBKCHMIV575",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        37312,
+        10368
+      ],
+      "id": "921f638b-7252-4c4c-8c70-d36d5b9e3d9c",
+      "name": "set cpp to UNIPAPEL"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "00eef7dc-2917-4ec1-be98-e47f07bcdb86",
+              "name": "cliente",
+              "value": "CMPC",
+              "type": "string"
+            },
+            {
+              "id": "2027dba3-2a00-4697-a831-5de1db1208cf",
+              "name": "id",
+              "value": "01V54TDSXJRQE7DZGKARBYN7XOUY3QPNTT",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        37312,
+        10528
+      ],
+      "id": "c16002ef-b8fd-45bc-99d5-9bf1bdda8c14",
+      "name": "set to CMCP"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a5654d3c-aff6-4dc8-a405-5f28bcc9ea2a",
+              "name": "client",
+              "value": "={{ $json.subject }}{{ $json.output.RFQs[0].contact }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        32032,
+        10784
+      ],
+      "id": "14cc7e3e-c41b-4222-acd7-aa3d960838b2",
+      "name": "normalizar cliente"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "2acccc6b-947c-485e-a915-cee9e58522d0",
+              "leftValue": "={{ $('set data').item.json.client }}",
+              "rightValue": "not found",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "c666b6d8-9c3d-42f3-99f8-eaad1dfc4dca",
+              "leftValue": "={{ $('set data').item.json.items }}",
+              "rightValue": "not found",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "3655888e-1040-4659-9155-d268d7bf7e78",
+              "leftValue": "={{ $('set data').item.json.client }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "4745dea8-5920-4456-a00d-4b5e1fe79d6e",
+              "leftValue": "={{ $('set data').item.json.items }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "4bc39c52-3f81-445b-ac49-d1d8e8250d34",
+              "leftValue": "={{ $('set data').item.json.client }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "e084ece6-9528-4955-9e2f-50fa02ba27f1",
+              "leftValue": "={{ $('set data').item.json.items }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": false
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        36304,
+        10496
+      ],
+      "id": "4e5ec404-a909-4cf6-95a6-f3c6ab176576",
+      "name": "error. data not found",
+      "executeOnce": false,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        34656,
+        10544
+      ],
+      "id": "3e5dbb58-7fca-4c80-a32f-3e543b7761ab",
+      "name": "Merge10"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ef71389e-d3ae-4a2d-99e9-4e6b6afd7411",
+              "name": "Client",
+              "value": "={{ $json.output[0].content[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        33600,
+        10848
+      ],
+      "id": "03424076-c26e-4cb7-917b-163d62e108ec",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "olUqjH4YDRaXlxCT",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/olUqjH4YDRaXlxCT",
+          "cachedResultName": "save on folder - send message"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id": "={{ $json.id }}",
+            "folderId": "={{ $json.folderId }}",
+            "melimarID": "={{ $json.melimarID }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "folderId",
+              "displayName": "folderId",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "melimarID",
+              "displayName": "melimarID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        35456,
+        10112
+      ],
+      "id": "d16edb97-e6d9-4160-ab5c-2c1ee4c5fb06",
+      "name": "Call 'save on folder - send message'"
+    },
+    {
+      "parameters": {
+        "toRecipients": "info@melimar.com",
+        "subject": "Airtable API fail",
+        "bodyContent": "=error append data Airtable.\nEnter data manually:\n\n\"MELIMAR Q\": {{ $('Merge6').item.json['MELIMAR Q'] }}\n\"# DE SOLICITUD\": {{ $('Merge6').item.json['# DE SOLICITUD'] }}\n\"FECHA SOLICITUD\": {{ $('Merge6').item.json['FECHA SOLICITUD'] }}\n\"FECHA VENCIMIENTO\": {{ $('Merge6').item.json['FECHA VENCIMIENTO'] }}\n\"CLIENTE\": {{ $('Merge6').item.json.CLIENTE }}\n\"MARCA\": {{ $('Merge6').item.json.MARCA }}\n\"DESCRIPCION\": {{ $('Merge6').item.json.DESCRIPCION }}\n\"SAP\": {{ $('Merge6').item.json['SAP+C:H'] }}\n\"ENCARGADO\": {{ $('Merge6').item.json.ENCARGADO }}\n\"FINAL STATUS\": {{ $('Merge6').item.json['INITIAL STATUS'] }}\n\"One Drive Link\":{{ $('Merge6').item.json.webUrl }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        42160,
+        10832
+      ],
+      "id": "1fb0393e-58f8-4d63-8f0b-a004ae6408db",
+      "name": "error handling airtable",
+      "webhookId": "5e4c8dee-8fed-4b59-abd3-9589f77e5ab2",
+      "retryOnFail": true,
+      "alwaysOutputData": false,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "toRecipients": "info@melimar.com",
+        "subject": "workflow failed to get info",
+        "bodyContent": "=error append data to client sheet.\nEnter data manually:\nCLIENT:{{ $('Merge4').item.json.CLIENT }}\nQ:{{ $('Merge4').item.json.QUOTE }}\ndate:{{ $('Merge4').item.json.DATE }}\n# solicitud:{{ $('Merge4').item.json['SOLICITUD Nº'] }}\nBy:{{ $('Merge4').item.json.By }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        38944,
+        10448
+      ],
+      "id": "c55c3717-242b-4650-ab1e-fcf0c6deede5",
+      "name": "error handling excel",
+      "webhookId": "5e4c8dee-8fed-4b59-abd3-9589f77e5ab2",
+      "retryOnFail": true,
+      "alwaysOutputData": false,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "toRecipients": "info@melimar.com",
+        "subject": "sharepoint API fail",
+        "bodyContent": "=error uploading HTML to folder please upload it manually to:\n{{ $('Merge17').item.json.webUrl }}\n\nfind the file on one drive name:{{ $('Merge17').item.json.melimarID }}\n\nor at execution: {{ $execution.id}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        42160,
+        11024
+      ],
+      "id": "5a54c4a5-4b27-49e6-b9a2-8e0d6b144af9",
+      "name": "error handling sharepoint",
+      "webhookId": "5e4c8dee-8fed-4b59-abd3-9589f77e5ab2",
+      "retryOnFail": true,
+      "alwaysOutputData": false,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "toRecipients": "info@melimar.com",
+        "subject": "one drive API fail",
+        "bodyContent": "=error uploading HTML to folder please upload it manually to printing folder\nat execution: {{ $execution.id}}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        42160,
+        11200
+      ],
+      "id": "7ab434ee-978e-4026-9607-61b4c0daa400",
+      "name": "error handling one drive",
+      "webhookId": "5e4c8dee-8fed-4b59-abd3-9589f77e5ab2",
+      "retryOnFail": true,
+      "alwaysOutputData": false,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        30960,
+        10560
+      ],
+      "id": "53fbb598-bd05-4e26-95d2-70ed083265ac",
+      "name": "trigger"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a5654d3c-aff6-4dc8-a405-5f28bcc9ea2a",
+              "name": "client",
+              "value": "={{ $json.result }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        32416,
+        10784
+      ],
+      "id": "2ed30e29-1fb6-4e52-8e36-d15b7eabadf6",
+      "name": "normalizar cliente1"
+    },
+    {
+      "parameters": {
+        "jsCode": "\nreturn items.map(item => {\n  const inputText = item.json.client || \"\";\n  \n  // Buscar posición de //\n  const index = inputText.indexOf(\"//\");\n  \n  let result;\n  if (index !== -1) {\n    // Tomar todo lo que está después de //\n    result = inputText.substring(index + 2).trim();\n  } else {\n    // Si no existe //, tomar todo el texto\n    result = inputText.trim();\n  }\n  \n  return {\n    json: {\n      result\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        32224,
+        10784
+      ],
+      "id": "9a19d9dd-5965-4157-a4a6-a5a035d9757e",
+      "name": "limpiar nombre"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        32256,
+        10128
+      ],
+      "id": "44ba679e-b06d-4776-b96d-cf40d29620e4",
+      "name": "Extract from PDF1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "694945b8-4607-4eba-96b1-fbbfb20343de",
+              "name": "text1",
+              "value": "={{ $('Get many attachments').item.json.name.split(\".\")[0] }} {{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        32432,
+        9952
+      ],
+      "id": "85dd0f30-5ad9-41c4-bce0-ea8cd9da7def",
+      "name": "Edit Fields2",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ab10e08b-eda0-4e71-b02b-6f2540b5f755",
+              "name": "text2",
+              "value": "={{ $('Get many attachments').item.json.name.split(\".\")[0] }} {{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        32432,
+        10128
+      ],
+      "id": "5a659b74-75f8-4b11-9246-5e040ca06fbc",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "destinationFieldName": "imageinfo",
+        "include": "specifiedFields",
+        "fieldsToInclude": "text",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        32368,
+        10320
+      ],
+      "id": "6a1a4d4d-ce2a-471c-8be9-20b2e5acc4a6",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "numberInputs": 4,
+        "options": {
+          "includeUnpaired": true
+        }
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        32912,
+        10400
+      ],
+      "id": "314ca3c9-e564-48e9-a5b3-6e6ad335e4de",
+      "name": "Merge13",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "20e48d58-3025-4210-9d86-d6756e40fd7b",
+              "name": "imageInfo",
+              "value": "={{ $json.imageinfo.toJsonString() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        32544,
+        10320
+      ],
+      "id": "ff449695-931b-4fac-97ab-21570d95ba16",
+      "name": "Edit Fields1",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "16a7c679-f9be-4512-838a-e97ebcc0c128",
+              "name": "text",
+              "value": "={{ $json['0'].content[0].text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        32224,
+        10320
+      ],
+      "id": "29c95b8b-8eeb-420a-b6b9-6e7c93e91919",
+      "name": "Edit Fields6"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "36b32bc8-5018-4d3e-8494-46af1a096afd",
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "Outlook-",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        31728,
+        10320
+      ],
+      "id": "0d73d535-7c35-4449-a9b9-8cf85814dbca",
+      "name": "Filter1"
+    },
+    {
+      "parameters": {
+        "url": "https://procure4mro-api.azurewebsites.net/api/rfq_invitations?taxid=200671620",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorizarion",
+              "value": "Bearer 16FFF0D6-ABE2-4880-A3F9-96ACCC9D0CF2"
+            },
+            {
+              "name": "timezone",
+              "value": "America/New_York"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        31376,
+        11120
+      ],
+      "id": "a2f79f1a-dcb0-4b2f-954c-6cbf04ea193c",
+      "name": "UNILINK REQUEST",
+      "retryOnFail": true,
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "xhPRDdtL0KnGvMXw",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 2,
+              "triggerAtMinute": 15
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        31168,
+        11120
+      ],
+      "id": "16b00a78-cfa9-444e-be03-62c260820cf0",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "toRecipients": "info@melimar.com",
+        "subject": "Error on folder ",
+        "bodyContent": "=please check client folder format.\n{{ $json.toJsonString() }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        38464,
+        10608
+      ],
+      "id": "099b0c3e-d02d-41f8-aea9-65f55ee46bea",
+      "name": "Send a message. fill manually1",
+      "webhookId": "5e4c8dee-8fed-4b59-abd3-9589f77e5ab2",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4-turbo",
+          "mode": "list",
+          "cachedResultName": "GPT-4-TURBO"
+        },
+        "responses": {
+          "values": [
+            {
+              "role": "system",
+              "content": "=You are given two inputs:\n1. A list of client names: [{{ $json.listaClientes }}]\n2. A single client name: {{ $json.client }}\n\nTask:\n- Find the closest matching name from the list that corresponds to the input client.\n- If a match exists, return the exact name from the list.\n- If no sufficiently close match is found, return the original input client name.\n\nOutput:\n- Return only the chosen name as plain text, with no quotes, labels, or formatting.\n"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        33040,
+        10848
+      ],
+      "id": "b57e4e89-8495-45dd-8a8a-94a173e38e0d",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "RSIstIDqaoiRQSwB",
+          "name": "OpenAi account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "trigger": [
+      {
+        "json": {
+          "@odata.etag": "W/\"CQAAABYAAACeXaN2VB/fT57p8biVGJILAAAxgmqa\"",
+          "id": "AAMkAGYyYWRhYTYwLTYxNzctNGUxNS04NGRkLTVkZTUzN2NhOTJiNwBGAAAAAABiQZloKzY8Tbxbttf8HYkNBwCeXaN2VB-fT57p8biVGJILAAAAAAEMAACeXaN2VB-fT57p8biVGJILAAAxlbjvAAA=",
+          "createdDateTime": "2026-04-28T19:05:56Z",
+          "lastModifiedDateTime": "2026-04-28T19:06:12Z",
+          "changeKey": "CQAAABYAAACeXaN2VB/fT57p8biVGJILAAAxgmqa",
+          "categories": [],
+          "receivedDateTime": "2026-04-28T19:05:56Z",
+          "sentDateTime": "2026-04-28T19:05:48Z",
+          "hasAttachments": true,
+          "internetMessageId": "<PH8PR12MB66748476E429C9683EA68805C8372@PH8PR12MB6674.namprd12.prod.outlook.com>",
+          "subject": "PROPESCA",
+          "bodyPreview": "",
+          "importance": "normal",
+          "parentFolderId": "AAMkAGYyYWRhYTYwLTYxNzctNGUxNS04NGRkLTVkZTUzN2NhOTJiNwAuAAAAAABiQZloKzY8Tbxbttf8HYkNAQCeXaN2VB-fT57p8biVGJILAAAAAAEMAAA=",
+          "conversationId": "AAQkAGYyYWRhYTYwLTYxNzctNGUxNS04NGRkLTVkZTUzN2NhOTJiNwAQABWFeRzOW59Kgjhh32PQbi0=",
+          "conversationIndex": "AQHc10IGFYV5HM5bn0qCOGHfY9BuLQ==",
+          "isDeliveryReceiptRequested": false,
+          "isReadReceiptRequested": false,
+          "isRead": false,
+          "isDraft": false,
+          "webLink": "https://outlook.office365.com/owa/?ItemID=AAMkAGYyYWRhYTYwLTYxNzctNGUxNS04NGRkLTVkZTUzN2NhOTJiNwBGAAAAAABiQZloKzY8Tbxbttf8HYkNBwCeXaN2VB%2FfT57p8biVGJILAAAAAAEMAACeXaN2VB%2FfT57p8biVGJILAAAxlbjvAAA%3D&exvsurl=1&viewmodel=ReadMessageItem",
+          "inferenceClassification": "focused",
+          "body": {
+            "contentType": "html",
+            "content": "<html><head>\r\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=utf-8\"><meta name=\"Generator\" content=\"Microsoft Word 15 (filtered medium)\"><style>\r\n<!--\r\n@font-face\r\n\t{font-family:\"Cambria Math\"}\r\n@font-face\r\n\t{font-family:Calibri}\r\n@font-face\r\n\t{font-family:Aptos}\r\np.xmsonormal, li.xmsonormal, div.xmsonormal\r\n\t{margin:0in;\r\n\tfont-size:12.0pt;\r\n\tfont-family:\"Aptos\",sans-serif}\r\n.MsoChpDefault\r\n\t{font-size:10.0pt}\r\n@page WordSection1\r\n\t{margin:1.0in 1.0in 1.0in 1.0in}\r\ndiv.WordSection1\r\n\t{}\r\n-->\r\n</style></head><body lang=\"EN-US\" link=\"blue\" vlink=\"purple\" style=\"word-wrap:break-word\"><div class=\"WordSection1\"><div><div><div><p class=\"xmsonormal\"><span lang=\"ES-CL\">&nbsp;</span></p></div></div></div></div></body></html>"
+          },
+          "sender": {
+            "emailAddress": {
+              "name": "Info Melimar",
+              "address": "info@melimar.com"
+            }
+          },
+          "from": {
+            "emailAddress": {
+              "name": "Info Melimar",
+              "address": "info@melimar.com"
+            }
+          },
+          "toRecipients": [
+            {
+              "emailAddress": {
+                "name": "Quotes Team",
+                "address": "request@melimar.com"
+              }
+            }
+          ],
+          "ccRecipients": [],
+          "bccRecipients": [],
+          "replyTo": [],
+          "flag": {
+            "flagStatus": "notFlagged"
+          }
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Download PDF attachment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download word attachment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download word attachment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download word attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download word attachment": {
+      "main": [
+        [
+          {
+            "node": "Convert Word to PDF Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download PDF attachment": {
+      "main": [
+        [
+          {
+            "node": "Extract from PDF",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from PDF": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many attachments": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items3": {
+      "main": [
+        [
+          {
+            "node": "Merge8",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "If5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from control": {
+      "main": [
+        [
+          {
+            "node": "set encargado - CN2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "convert file ": {
+      "main": [
+        [
+          {
+            "node": "Upload new client",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "melimarID": {
+      "main": [
+        [
+          {
+            "node": "Merge11",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "crear carpeta",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set data": {
+      "main": [
+        [
+          {
+            "node": "error. data not found",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get client sheet": {
+      "main": [
+        [
+          {
+            "node": "Get rows from client sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get rows from client sheet": {
+      "main": [
+        [
+          {
+            "node": "apply create last line",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "apply create last line": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Merge12",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a message. fill manually1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Merge4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge3": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge4": {
+      "main": [
+        [
+          {
+            "node": "Append data to sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download a file": {
+      "main": [
+        [
+          {
+            "node": "Extract from control",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Download a file1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set agente": {
+      "main": [
+        [
+          {
+            "node": "Merge11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload new client": {
+      "main": [
+        [
+          {
+            "node": "informa a personal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "choose encargado": {
+      "main": [
+        [
+          {
+            "node": "Merge5",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "crear carpeta": {
+      "main": [
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge11": {
+      "main": [
+        [
+          {
+            "node": "elegir data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge12": {
+      "main": [
+        [
+          {
+            "node": "melimarID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "elegir data": {
+      "main": [
+        [
+          {
+            "node": "FESTIVOS - change the control file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "web url": {
+      "main": [
+        [
+          {
+            "node": "Merge6",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Merge17",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge6": {
+      "main": [
+        [
+          {
+            "node": "Create a record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from control1": {
+      "main": [
+        [
+          {
+            "node": "set encargado",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "set encargado - CN2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download a file1": {
+      "main": [
+        [
+          {
+            "node": "Extract from control1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set encargado - CN2": {
+      "main": [
+        [
+          {
+            "node": "Merge9",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge5": {
+      "main": [
+        [
+          {
+            "node": "set agente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Merge9",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "set encargado": {
+      "main": [
+        [
+          {
+            "node": "Merge9",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge9": {
+      "main": [
+        [
+          {
+            "node": "choose encargado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge15": {
+      "main": [
+        [
+          {
+            "node": "Merge12",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "Merge15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge16": {
+      "main": [
+        [
+          {
+            "node": "Send a message. fill manually",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "traductor": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "traductor",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge17": {
+      "main": [
+        [
+          {
+            "node": "Upload file to print",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Upload HTML to folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload file to print": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "error handling one drive",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "limpieza de datos": {
+      "main": [
+        [
+          {
+            "node": "limpieza de salida extraer RFQs",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "obtener clientes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "normalizar cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent - extract information",
+            "type": "ai_languageModel",
+            "index": 0
+          },
+          {
+            "node": "Structured Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent - extract information",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If5": {
+      "main": [
+        [
+          {
+            "node": "extraer items y quitar duplicados",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript3": {
+      "main": [
+        [
+          {
+            "node": "Merge13",
+            "type": "main",
+            "index": 3
+          }
+        ]
+      ]
+    },
+    "create HTML": {
+      "main": [
+        [
+          {
+            "node": "Merge17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert Word to PDF Form": {
+      "main": [
+        [
+          {
+            "node": "Extract from PDF1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent - extract information": {
+      "main": [
+        [
+          {
+            "node": "limpieza de salida extraer RFQs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extraer items y quitar duplicados": {
+      "main": [
+        [
+          {
+            "node": "set data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "limpieza de salida extraer RFQs": {
+      "main": [
+        [
+          {
+            "node": "Merge10",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "web url",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge8": {
+      "main": [
+        [
+          {
+            "node": "Call 'save on folder - send message'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Analyze image": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge13",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Download an attachment": {
+      "main": [
+        [
+          {
+            "node": "Analyze image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "elegir data1": {
+      "main": [
+        [
+          {
+            "node": "create HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "FESTIVOS - change the control file": {
+      "main": [
+        [
+          {
+            "node": "Merge6",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "agregar columnas a excel",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "elegir data1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cliente  existente": {
+      "main": [
+        [
+          {
+            "node": "asigna ID",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "crea primera linea en archivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "limpiar datos de clientes": {
+      "main": [
+        [
+          {
+            "node": "set arrays",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "obtiene folder ID del cliente": {
+      "main": [
+        [
+          {
+            "node": "cliente  existente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set arrays": {
+      "main": [
+        [
+          {
+            "node": "Merge7",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "obtener clientes": {
+      "main": [
+        [
+          {
+            "node": "limpiar datos de clientes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge7": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "set cpp to UNIPAPEL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "set to CMCP",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "obtiene folder ID del cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set cpp to UNIPAPEL": {
+      "main": [
+        [
+          {
+            "node": "asigna ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set to CMCP": {
+      "main": [
+        [
+          {
+            "node": "asigna ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "normalizar cliente": {
+      "main": [
+        [
+          {
+            "node": "limpiar nombre",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "crea primera linea en archivo": {
+      "main": [
+        [
+          {
+            "node": "convert file ",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "error. data not found": {
+      "main": [
+        [
+          {
+            "node": "Merge16",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "traductor",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge15",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "Merge16",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "asigna ID": {
+      "main": [
+        [
+          {
+            "node": "Get client sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge10": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge10",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Append data to sheet": {
+      "main": [
+        [],
+        [
+          {
+            "node": "error handling excel",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a record": {
+      "main": [
+        [],
+        [
+          {
+            "node": "error handling airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload HTML to folder": {
+      "main": [
+        [],
+        [
+          {
+            "node": "error handling sharepoint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "trigger": {
+      "main": [
+        [
+          {
+            "node": "Get many attachments",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge16",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Code in JavaScript3",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge8",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "obtener clientes",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "normalizar cliente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "normalizar cliente1": {
+      "main": [
+        [
+          {
+            "node": "Merge7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "limpiar nombre": {
+      "main": [
+        [
+          {
+            "node": "normalizar cliente1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from PDF1": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge13",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Merge13",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge13": {
+      "main": [
+        [
+          {
+            "node": "AI Agent - extract information",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge13",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Edit Fields6": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "Download an attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "UNILINK REQUEST": {
+      "main": [
+        [
+          {
+            "node": "limpieza de datos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "UNILINK REQUEST",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "t4TYmm5dyaOQ3z2G",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "5a42883a-8ed4-4bf8-bce4-e20fc89050e5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "585f0400a009271df985ae7bd9252969ac545c6dbd5abad10891ea840c5dd2dc"
+  },
+  "id": "8AS46pyiwoGB1ngt",
+  "tags": []
+}

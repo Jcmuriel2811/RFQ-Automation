@@ -1,0 +1,594 @@
+{
+  "name": "save on folder - send message",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "upload",
+        "site": {
+          "__rl": true,
+          "value": "netorgft8128412.sharepoint.com,cdf0dbb9-d55b-4d38-b99d-a0360994a904,044b6786-1670-4464-8c15-85074cc16ecc",
+          "mode": "list",
+          "cachedResultName": "MELIMAR"
+        },
+        "folder": {
+          "__rl": true,
+          "value": "={{ $json.folderID }}",
+          "mode": "id"
+        },
+        "fileName": "={{ $binary.data.fileName }}",
+        "fileContents": "data",
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.microsoftSharePoint",
+      "typeVersion": 1,
+      "position": [
+        2208,
+        272
+      ],
+      "id": "ee234af4-c4aa-4e01-9da4-d90a11610645",
+      "name": "Upload HTML to folder",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftSharePointOAuth2Api": {
+          "id": "DPalMFSvrzAKGxcP",
+          "name": "Microsoft SharePoint account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "messageAttachment",
+        "operation": "getAll",
+        "messageId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        1024,
+        128
+      ],
+      "id": "b4106b99-ecb4-4122-af39-1405b7c21279",
+      "name": "Get many attachments",
+      "webhookId": "44c68a03-e38c-4399-bdaf-12c3f5ee224c",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "folderId"
+            },
+            {
+              "name": "id"
+            },
+            {
+              "name": "melimarID"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        640,
+        208
+      ],
+      "id": "6b44c34d-4df4-4f7c-a1c5-60f93775af14",
+      "name": "When Executed by Another Workflow"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1ae26991-26ff-4ae4-b9c4-9d4b61147e2c",
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "Outlook",
+              "operator": {
+                "type": "string",
+                "operation": "notContains"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1232,
+        128
+      ],
+      "id": "b495e655-07db-4af6-93cc-7734db95a986",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "resource": "messageAttachment",
+        "operation": "download",
+        "messageId": {
+          "__rl": true,
+          "value": "={{ $json.messageId }}",
+          "mode": "id"
+        },
+        "attachmentId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        }
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        1792,
+        208
+      ],
+      "id": "307c03f2-e080-4c1e-8e60-71e6f4c53cb3",
+      "name": "Download an attachment",
+      "webhookId": "e465d78c-3e54-46c6-94be-b0b1f4e7df5b",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1632,
+        208
+      ],
+      "id": "e684469d-9023-4d2a-a737-f300709fe552",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "289e540d-ba7a-4b33-ab89-40834043bed8",
+              "name": "messageId",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "1bbb743a-6e03-43b6-aebb-eed1c2f458b5",
+              "name": "folderID",
+              "value": "={{ $json.folderId }}",
+              "type": "string"
+            },
+            {
+              "id": "b1291cbd-4a19-4122-9819-a733c9697a1b",
+              "name": "melimarID",
+              "value": "={{$json.melimarID}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1232,
+        320
+      ],
+      "id": "951d2b25-b481-4750-9ad7-761f979671e2",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        2032,
+        272
+      ],
+      "id": "e572f73f-c738-4f3b-b725-20d702c59636",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "4d16679f-18e3-4a5f-bfae-aff4def27afa",
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1408,
+        128
+      ],
+      "id": "63f19f31-c41c-4915-8949-1f955493fabb",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": {
+          "__rl": true,
+          "value": "={{ $json.messageId }}",
+          "mode": "id"
+        },
+        "message": "=<p>Estimado cliente.</p>\n\n<p>Le informamos que su solicitud ha sido registrada bajo el código {{$json.melimarID}}, con el fin de garantizar un adecuado seguimiento.</p>\n\n<p>Actualmente, nuestro equipo se encuentra gestionando el contacto con el fabricante para evaluar la alternativa más conveniente y brindarle una solución oportuna.</p>\n\n<p>Cualquier novedad o avance relevante será comunicado de manera inmediata por este mismo medio.</p>\n\n<p>Agradecemos sinceramente la confianza depositada en Melimar y reiteramos nuestro compromiso de ofrecerle un servicio eficiente y de calidad.</p>\n\n<p>Quedamos a su disposición para ampliar cualquier información adicional que requiera o atender nuevas consultas.</p>\n\n<p>Cordialmente,</p>Equipo Melimar\n\n<html>\n  <body style=\"margin:0; padding:0; font-family:Arial, sans-serif; font-size:12px; color:#333;\">\n    <table width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"border-collapse:collapse; table-layout:fixed;\">\n      <tr>\n        <!-- Columna izquierda: Logo -->\n        <td width=\"300\" align=\"center\" valign=\"top\" style=\"padding:10px; border-right:2px solid #ADD8E6;\">\n          <img src=\"https://www.melimar.com/Images/Logo%20Melimar%20Company%20INC_ISOLOGO.png\" \n               alt=\"Melimar Logo\" \n               width=\"250\" \n               style=\"display:block; height:auto; margin:0 auto;\">\n        </td>\n\n        <!-- Columna derecha: QR + información -->\n        <td width=\"300\" valign=\"top\" style=\"padding:15px;\">\n          <!-- QR -->\n          <table cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"margin-bottom:10px;\">\n            <tr>\n              <td>\n                <img src=\"https://www.melimar.com/Images/QR%20Inicio%20melimar.com.png\" \n                     alt=\"QR Melimar\" \n                     width=\"80\" \n                     style=\"display:block; height:auto;\">\n              </td>\n            </tr>\n          </table>\n\n          <!-- Datos de contacto -->\n          <p style=\"margin:0; font-size:15px; font-weight:bold; color:#0056A4;\">MELIMAR COMPANY</p>\n\n          <p style=\"margin:0; font-size:12px; color:#333;\">\n            <img src=\"http://melimar.com/Images/mail.png\" width=\"14\" style=\"vertical-align:middle;\">  \n            <a href=\"mailto:request@melimar.com\" style=\"color:#333; text-decoration:none;\">request@melimar.com</a>\n          </p>\n\n          <p style=\"margin:0; font-size:12px; color:#333;\">\n            <img src=\"http://melimar.com/Images/phone.png\" width=\"14\" style=\"vertical-align:middle;\">  \n            +1 813 - 931 8100\n          </p>\n\n          <p style=\"margin:0; font-size:12px; color:#333;\">\n            <img src=\"http://melimar.com/Images/location.png\" width=\"14\" style=\"vertical-align:middle;\">  \n            5402 W Linebaugh Ave Tampa FL 33624\n          </p>\n\n          <p style=\"margin:0; font-size:12px; color:#333;\">\n            <img src=\"http://melimar.com/Images/link.png\" width=\"14\" style=\"vertical-align:middle;\">  \n            <a href=\"https://melimar.com\" style=\"color:#0056A4; text-decoration:none;\">MELIMAR.COM</a>\n          </p>\n        </td>\n      </tr>\n    </table>\n  </body>\n</html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        2240,
+        64
+      ],
+      "id": "688747b4-6cbf-4086-bd68-3e82506681a9",
+      "name": "Reply to a message",
+      "webhookId": "a839fcc7-c687-4325-a9e5-0c23816fd1d9",
+      "executeOnce": true,
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        2032,
+        48
+      ],
+      "id": "0b8ce323-3b4f-414e-bb3d-23d796b932aa",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": false,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "343cafb2-ab6d-4804-aa16-4ea124819788",
+              "leftValue": "={{ $json[\"@odata.mediaContentType\"] }}",
+              "rightValue": "application/pdf",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "720f8389-615c-485f-913e-971c7435816f",
+              "leftValue": "={{ $json[\"@odata.mediaContentType\"] }}",
+              "rightValue": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "80435b98-57e7-4c1e-bfe1-e5cd34f7b344",
+              "leftValue": "={{ $json[\"@odata.mediaContentType\"] }}",
+              "rightValue": "application/msword",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "66b949e9-27b4-43a8-a9dc-bea485d4a0ff",
+              "leftValue": "={{ $json[\"@odata.mediaContentType\"] }}",
+              "rightValue": "application/vnd.ms-word.document.macroEnabled.12",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "03ddf114-2a86-40b5-a0e0-1f0d6e924d13",
+              "leftValue": "={{ $json[\"@odata.mediaContentType\"] }}",
+              "rightValue": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "ae578337-fbf7-4d15-b727-75f97bdeabb8",
+              "leftValue": "={{ $('When Executed by Another Workflow').item.json.melimarID }}",
+              "rightValue": "QPRP",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "13d45488-38a6-4947-878c-a3324433eae1",
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "Outlook",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {
+          "ignoreCase": true
+        }
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1680,
+        -80
+      ],
+      "id": "91f709c7-bebd-4a51-87f4-e1864763e300",
+      "name": "If2",
+      "executeOnce": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 2
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1872,
+        48
+      ],
+      "id": "6cebe17a-603c-4f02-aba3-2d941c642535",
+      "name": "Merge2"
+    }
+  ],
+  "pinData": {
+    "When Executed by Another Workflow": [
+      {
+        "json": {
+          "folderId": "01FRDCGLTTMWVA76C2QZB3OAQXEBK6YOFH",
+          "id": "AAMkAGYyYWRhYTYwLTYxNzctNGUxNS04NGRkLTVkZTUzN2NhOTJiNwBGAAAAAABiQZloKzY8Tbxbttf8HYkNBwCeXaN2VB-fT57p8biVGJILAAAAAAEMAACeXaN2VB-fT57p8biVGJILAAAmk7Q-AAA=",
+          "melimarID": "QPRP 848"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Get many attachments": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Get many attachments",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download an attachment": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Download an attachment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Upload HTML to folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply to a message": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "t4TYmm5dyaOQ3z2G",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "7e357aeb-6800-4891-98fe-24d0be06d012",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "585f0400a009271df985ae7bd9252969ac545c6dbd5abad10891ea840c5dd2dc"
+  },
+  "id": "olUqjH4YDRaXlxCT",
+  "tags": []
+}

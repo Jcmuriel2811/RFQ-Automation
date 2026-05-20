@@ -1,0 +1,173 @@
+{
+  "name": "exell lines",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "jsonExample",
+        "jsonExample": "{\n  \"CN\": \"M00311-025\",\n  \"# DE SOLICITUD\": \"test\",\n  \"FECHA SOLICITUD\": \"2026-03-11\",\n  \"FECHA VENCIMIENTO\": \"2026-03-11\",\n  \"CLIENTE\": \"test\",\n  \"CONTACTO\": \"request@melimar.com\",\n  \"MARCA\": \"Atlas Copco\",\n  \"DESCRIPCION\": \"GA75VSD+FF\",\n  \"CANTIDAD\": \"1\",\n  \"SAP+C:H\": \"000000000021024682\",\n  \"ENCARGADO\": \"Yohen Trujillo\",\n  \"MELIMAR Q\": \"QMX 018\",\n  \"# MARCAS\": 1,\n  \"FECHA CIERRE\": \"\",\n  \"INITIAL STATUS\": \"VIGENTE\",\n  \"FINAL STATUS\": \"\",\n  \"FECHA RECIBIDO\": \"\",\n  \"P.O\": \"\",\n  \"DATE\": \"2026-03-11\",\n  \"MES\": \"03\",\n  \"ENTREGADAS\": \"\"\n}"
+      },
+      "id": "06543d53-860f-4464-8a57-856e7d0dbe5a",
+      "typeVersion": 1.1,
+      "name": "When Executed by Another Workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "position": [
+        -192,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "workbook": {
+          "__rl": true,
+          "value": "01V54TDSWAULHMLUEXURAK5BZCYOKS2J4W",
+          "mode": "list",
+          "cachedResultName": "CONTROL DE COTIZACIONES 2026",
+          "cachedResultUrl": "https://netorgft8128412-my.sharepoint.com/personal/request_melimar_com/_layouts/15/Doc.aspx?sourcedoc=%7BC5CEA2C0-97D0-40A4-AE87-22C3952D2796%7D&file=CONTROL%20DE%20COTIZACIONES%202026.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "{8443F4B1-6BD8-4A23-B4DC-018921034031}",
+          "mode": "list",
+          "cachedResultName": "CONTROL",
+          "cachedResultUrl": "https://netorgft8128412-my.sharepoint.com/personal/request_melimar_com/_layouts/15/Doc.aspx?sourcedoc=%7BC5CEA2C0-97D0-40A4-AE87-22C3952D2796%7D&file=CONTROL%20DE%20COTIZACIONES%202026.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=CONTROL!A1"
+        },
+        "table": {
+          "__rl": true,
+          "value": "{2F04A374-9EBC-455F-81E9-39415C2F0CAB}",
+          "mode": "list",
+          "cachedResultName": "TABLA",
+          "cachedResultUrl": "https://netorgft8128412-my.sharepoint.com/personal/request_melimar_com/_layouts/15/Doc.aspx?sourcedoc=%7BC5CEA2C0-97D0-40A4-AE87-22C3952D2796%7D&file=CONTROL%20DE%20COTIZACIONES%202026.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=CONTROL!A1:S13134"
+        },
+        "dataMode": "autoMap",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        32,
+        96
+      ],
+      "id": "4d577fcb-d5a0-4e39-a049-92692f2eaeb7",
+      "name": "Append rows to table1",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "jMioscOkl8OHmwqw",
+          "name": "Microsoft Excel account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "toRecipients": "info@melimar.com",
+        "subject": "Airtable API fail",
+        "bodyContent": "=error append data Airtable.\nEnter data manually:\n\"CN\":{{ $('When Executed by Another Workflow').item.json.CN }}\n\"# DE SOLICITUD\":{{ $('When Executed by Another Workflow').item.json['# DE SOLICITUD'] }}\n\"MELIMAR Q\": {{ $('When Executed by Another Workflow').item.json['MELIMAR Q'] }}\n\"FECHA SOLICITUD\": {{ $('When Executed by Another Workflow').item.json['FECHA SOLICITUD'] }}\n\"FECHA VENCIMIENTO\": {{ $('When Executed by Another Workflow').item.json['FECHA VENCIMIENTO'] }}\n\"CLIENTE\": {{ $('When Executed by Another Workflow').item.json.CLIENTE }}\n\"MARCA\": {{ $('When Executed by Another Workflow').item.json.MARCA }}\n\"DESCRIPCION\": {{ $('When Executed by Another Workflow').item.json.DESCRIPCION }}\n\"SAP\": {{ $('When Executed by Another Workflow').item.json['SAP+C:H'] }}\n\"ENCARGADO\": {{ $('When Executed by Another Workflow').item.json.ENCARGADO }}\n\"FINAL STATUS\": {{ $('When Executed by Another Workflow').item.json['FINAL STATUS'] }}\n\"CANTIDAD\":{{ $('When Executed by Another Workflow').item.json.CANTIDAD }}\n\"# MARCAS\": {{ $('When Executed by Another Workflow').item.json['# MARCAS'] }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        224,
+        224
+      ],
+      "id": "9ceb57c3-5470-4e70-8ae0-3d7b85a6f3e7",
+      "name": "error handling ",
+      "webhookId": "5e4c8dee-8fed-4b59-abd3-9589f77e5ab2",
+      "retryOnFail": true,
+      "alwaysOutputData": false,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    }
+  ],
+  "pinData": {
+    "Download a file1": [
+      {
+        "json": {
+          "CN": "M00409-032",
+          "# DE SOLICITUD": "N/58746-J",
+          "FECHA SOLICITUD": "2026-04-09",
+          "FECHA VENCIMIENTO": "2026-04-13",
+          "CLIENTE": "PROPESCA",
+          "CONTACTO": "not found",
+          "MARCA": "not found",
+          "DESCRIPCION": "TUBO SOPORTE",
+          "CANTIDAD": "4",
+          "SAP+C:H": "G1UB-0056",
+          "ENCARGADO": "Andrew Prada",
+          "MELIMAR Q": "QPRP 805",
+          "# MARCAS": 1,
+          "FECHA CIERRE": "",
+          "INITIAL STATUS": "VIGENTE",
+          "FINAL STATUS": "",
+          "FECHA RECIBIDO": "",
+          "P.O": "",
+          "DATE": "2026-04-09",
+          "MES": "04",
+          "ENTREGADAS": ""
+        },
+        "binary": {
+          "data": {
+            "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "fileExtension": "xlsx",
+            "data": "filesystem-v2",
+            "fileName": "CONTROL DE COTIZACIONES 2026.xlsx",
+            "id": "filesystem-v2:workflows/vibt9DrC4B1AinHr/executions/2631/binary_data/9d7651f9-31c9-42d3-856d-306745d46582",
+            "fileSize": "1.7 MB",
+            "bytes": 1704245
+          }
+        },
+        "pairedItem": {
+          "item": 0
+        }
+      }
+    ]
+  },
+  "connections": {
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "Append rows to table1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append rows to table1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "error handling ",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "t4TYmm5dyaOQ3z2G",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "e10eece2-9875-46fc-9b8f-7bb9977a2167",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "585f0400a009271df985ae7bd9252969ac545c6dbd5abad10891ea840c5dd2dc"
+  },
+  "id": "vibt9DrC4B1AinHr",
+  "tags": []
+}

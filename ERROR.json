@@ -1,0 +1,65 @@
+{
+  "name": "ERROR",
+  "nodes": [
+    {
+      "parameters": {
+        "toRecipients": "support@melimar.com,jcmuriel28@gmail.com",
+        "subject": "workflow error",
+        "bodyContent": "=excution:\n{{ $json.execution.toJsonString() }}\nerror:\n{{ $json.execution.error.toJsonString() }}\nworkflow:\n{{ $json.workflow.toJsonString() }}\nexrcution details:\n{{ $execution.toJsonString() }}\nwrokflow details:\n{{ $workflow.toJsonString() }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "a06d764a-e3d8-4391-a9ed-8b27dd1e9af5",
+      "name": "Send a message",
+      "webhookId": "39538a4d-c1e5-4e64-ba11-9e77ddcd129b",
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "MCIQ8ImcBQJ4iGUy",
+          "name": "Microsoft Outlook account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "577290f6-d3f5-4744-8983-48196e8446f8",
+      "name": "Error Trigger"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "1e5a4691-2c0e-4d37-a179-91d341588f7a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "cde94bad006c43e4ee5a528a29b7ab01290763dd69640d7339758924ab9a05e7"
+  },
+  "id": "eH8RlkcX10HPmPsu",
+  "tags": []
+}

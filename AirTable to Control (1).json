@@ -1,0 +1,270 @@
+{
+  "name": "AirTable to Control",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "authentication": "airtableTokenApi",
+        "baseId": {
+          "__rl": true,
+          "value": "appXG6el3xD05zGUj",
+          "mode": "id"
+        },
+        "tableId": {
+          "__rl": true,
+          "value": "tblzLhrn7YFdEeZGf",
+          "mode": "id"
+        },
+        "triggerField": "Last modified",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.airtableTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "c6a9b9f1-a61c-4406-b2c8-855e92d17949",
+      "name": "Airtable Trigger",
+      "credentials": {
+        "airtableTokenApi": {
+          "id": "xWa95TBYRZ4NnTpQ",
+          "name": "Airtable account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "377775ad-0c31-4337-af30-87afefcaa9b5",
+              "leftValue": "={{ $json.fields['Last modified'] }}",
+              "rightValue": "={{ $json.fields['created time'] }}",
+              "operator": {
+                "type": "dateTime",
+                "operation": "notEquals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "017198a7-a106-4427-9d21-3bffaa757182",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "mode": "chooseBranch",
+        "useDataOfInput": 2
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        640,
+        96
+      ],
+      "id": "b294f3f9-9591-4576-b394-74e79927634c",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "toRecipients": "info@melimar.com",
+        "subject": "Airtable API fail",
+        "bodyContent": "=error append data Airtable.\nEnter data manually:\n\n\"CN\":{{ $json.fields['CN'] }}\n\"MELIMAR Q\": {{ $json.fields['MELIMAR Q'] }}\n\"# DE SOLICITUD\": {{ $json.fields['# DE SOLICITUD'] }}\n\"FECHA SOLICITUD\": {{ $json.fields['FECHA SOLICITUD'] }}\n\"FECHA VENCIMIENTO\": {{ $json.fields['FECHA VENCIMIENTO'] }}\n\"CLIENTE\": {{ $json.fields.CLIENTE }}\n\"MARCA\": {{ $json.fields.MARCA }}\n\"DESCRIPCION\": {{ $json.fields.DESCRIPCION }}\n\"SAP\": {{ $json.fields.SAP }}\n\"ENCARGADO\": {{ $json.fields.ENCARGADO }}\n\"FINAL STATUS\":{{ $json.fields['FINAL STATUS'] }}\n\"One Drive Link\":{{ $json.fields['One Drive Link'] }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.microsoftOutlook",
+      "typeVersion": 2,
+      "position": [
+        832,
+        96
+      ],
+      "id": "2e768999-20b0-4ed0-b193-6df5d7ac8a73",
+      "name": "error handling airtable",
+      "webhookId": "5e4c8dee-8fed-4b59-abd3-9589f77e5ab2",
+      "retryOnFail": true,
+      "alwaysOutputData": false,
+      "credentials": {
+        "microsoftOutlookOAuth2Api": {
+          "id": "04cnUYTP5UXRnJsB",
+          "name": "Microsoft Outlook account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "worksheet",
+        "operation": "update",
+        "workbook": {
+          "__rl": true,
+          "value": "01V54TDSWAULHMLUEXURAK5BZCYOKS2J4W",
+          "mode": "list",
+          "cachedResultName": "CONTROL DE COTIZACIONES 2026",
+          "cachedResultUrl": "https://netorgft8128412-my.sharepoint.com/personal/request_melimar_com/_layouts/15/Doc.aspx?sourcedoc=%7BC5CEA2C0-97D0-40A4-AE87-22C3952D2796%7D&file=CONTROL%20DE%20COTIZACIONES%202026.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1"
+        },
+        "worksheet": {
+          "__rl": true,
+          "value": "{8443F4B1-6BD8-4A23-B4DC-018921034031}",
+          "mode": "list",
+          "cachedResultName": "CONTROL",
+          "cachedResultUrl": "https://netorgft8128412-my.sharepoint.com/personal/request_melimar_com/_layouts/15/Doc.aspx?sourcedoc=%7BC5CEA2C0-97D0-40A4-AE87-22C3952D2796%7D&file=CONTROL%20DE%20COTIZACIONES%202026.xlsx&action=default&mobileredirect=true&DefaultItemOpen=1&activeCell=CONTROL!A1"
+        },
+        "columnToMatchOn": "CN",
+        "valueToMatchOn": "={{ $json.fields.CN }}",
+        "fieldsUi": {
+          "values": [
+            {
+              "column": "# DE SOLICITUD",
+              "fieldValue": "={{ $json.fields['# DE SOLICITUD'] }}"
+            },
+            {
+              "column": "FECHA SOLICITUD",
+              "fieldValue": "={{ $json.fields['FECHA SOLICITUD'] }}"
+            },
+            {
+              "column": "FECHA VENCIMIENTO",
+              "fieldValue": "={{ $json.fields['FECHA VENCIMIENTO'] }}"
+            },
+            {
+              "column": "CLIENTE",
+              "fieldValue": "={{ $json.fields.CLIENTE }}"
+            },
+            {
+              "column": "MARCA",
+              "fieldValue": "={{ $json.fields.MARCA }}"
+            },
+            {
+              "column": "DESCRIPCION",
+              "fieldValue": "={{ $json.fields.DESCRIPCION }}"
+            },
+            {
+              "column": "SAP+C:H",
+              "fieldValue": "={{ $json.fields.SAP }}"
+            },
+            {
+              "column": "ENCARGADO",
+              "fieldValue": "={{ $json.fields.ENCARGADO }}"
+            },
+            {
+              "column": "MELIMAR Q",
+              "fieldValue": "={{ $json.fields['MELIMAR Q'] }}"
+            },
+            {
+              "column": "FINAL STATUS",
+              "fieldValue": "={{ $json.fields['FINAL STATUS'] }}"
+            }
+          ]
+        },
+        "options": {
+          "updateAll": false
+        }
+      },
+      "type": "n8n-nodes-base.microsoftExcel",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        0
+      ],
+      "id": "7f7aed74-ac54-442e-a40a-e8b465917dc7",
+      "name": "Update sheet",
+      "retryOnFail": true,
+      "credentials": {
+        "microsoftExcelOAuth2Api": {
+          "id": "jMioscOkl8OHmwqw",
+          "name": "Microsoft Excel account"
+        }
+      },
+      "onError": "continueErrorOutput"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Airtable Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Update sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "error handling airtable",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update sheet": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "t4TYmm5dyaOQ3z2G",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "2b04c5aa-28b1-4e00-a80c-b732365bf2c7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "585f0400a009271df985ae7bd9252969ac545c6dbd5abad10891ea840c5dd2dc"
+  },
+  "id": "XarZVbmjhkLL4mIk",
+  "tags": []
+}
